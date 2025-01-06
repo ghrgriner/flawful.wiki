@@ -1,6 +1,6 @@
 Welcome to the flawful wiki!
 
-The wiki currently contains three pages:
+The wiki currently contains the following pages:
 
 * [Example 1 (German flashcards)](Example-1-(German-flashcards)): a description of the fields in the input notes file for Example 1 distributed with the package. This also contains recommendations for the contents of the listed fields.
 
