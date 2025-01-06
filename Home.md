@@ -7,3 +7,5 @@ The wiki currently contains three pages:
 * [Loading Example 1 output into Anki](Loading-Example-1-output-into-Anki): step-by-step instructions for creating an Anki deck for testing using the Example 1 output. 
 
 * [German flashcard recommendations](German-flashcard-recommendations): additional recommendations for the flashcard field that contains expressions and additional definitions for the words in the primary answer (i.e., the DE3 field in Example 1). 
+
+* [Other language recommendations](Other-language-recommendations): recommendations for applying the proposals in Example 1 to languages other than German
