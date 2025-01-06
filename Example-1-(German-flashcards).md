@@ -319,7 +319,7 @@ German words that we may or do confuse with this word. This
 
 German headword cross-references, semi-colon delimited. This should
 be populated with the headword from the
-  reference when the headword cannot be determined by parsing the
+  reference list when the headword cannot be determined by parsing the
   token using a simple parsing function, or when a reference list
   has chosen a headword variant that doesn’t match the parsing
   results. The same applies when matching to audio files, but for
@@ -338,8 +338,8 @@ be populated with the headword from the
   has ‘welcher’); (3) word only used in a set expression and the
   expression itself is in DE1/DE3, while the word is in the reference
   list; (4) adjectives where the spreadsheet has '*adjective*' recorded
-  and the external list has '*adjective* sein' or vice-versa; (5)
-  spreadsheet has headword in singular and external list has plural,
+  and the reference list has '*adjective* sein' or vice-versa; (5)
+  spreadsheet has headword in singular and reference list has plural,
   or vice-versa; (6) variance in how pairs of adverbs/conjunctions are
   recorded (e.g., 'entweder … oder …’ vs ‘entweder ... oder
   ...’ vs ‘entweder oder’, where the first two phrases differ
@@ -347,7 +347,7 @@ be populated with the headword from the
   and the second uses ‘.’).
 
   This field is usually just the headword(s) as recorded in the
-  external list, delimited by semi-colons. However, it we do mark
+  reference list, delimited by semi-colons. However, it we do mark
   some verbs with a parenthetical note when the verb only exists
   in the reflexive form. This is useful to know because we do not
   want to put a reflexive verb in this field without making sure any
@@ -394,7 +394,7 @@ for an example that uses sentences from reference lists.
 
 Words specific to Austria, comma-delimited. We put information that
   would normally go in DE2 in parentheses after each word if necessary.
-  We do not currently use the ° marker in this field, and the example
+  We do not currently use the '°' marker in this field, and the example
   program does not support such use.The example program has code where
   a prompt is automatically generated with the number of words in the
   answer from DE1, AT1, and SD1 (e.g., ‘2/3 + A:1’) indicates two
