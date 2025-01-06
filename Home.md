@@ -1,1 +1,9 @@
 Welcome to the flawful wiki!
+
+The wiki currently contains three pages:
+
+* [Example 1 (German flashcards)](Example-1-(German-flashcards)): a description of the fields in the input notes file for Example 1 distributed with the package. This also contains recommendations for the contents of the listed fields.
+
+* [Loading Example 1 output into Anki](Loading-Example-1-output-into-Anki): step-by-step instructions for creating an Anki deck for testing using the Example 1 output. 
+
+* [German flashcard recommendations](German-flashcard-recommendations): additional recommendations for the flashcard field that contains expressions and additional definitions for the words in the primary answer (i.e., the DE3 field in Example 1). 
