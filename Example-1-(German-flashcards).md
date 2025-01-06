@@ -1,0 +1,475 @@
+# Introduction
+
+This file describes the input and output for Example 1. We study
+words using decks derived in a similar manner to Example 1 and include
+below recommendations for field contents and points to consider.
+
+All variable names in the input and output notes file are presented
+in upper-case on this page for readability, although they are in
+lower-case in the example program and input and output text files.
+
+Example 1 is distributed with the package. The input data is
+available in `src/flawful/data/example1` and the program is 
+available at `src/flawful/examples/example1.py`.
+
+# Example 1 Input File Structure
+
+## INPUT_NOTE_ID
+
+A unique number or string for the input record with no other
+meaning. This should be used as the identifier by the flashcard
+software. It seems sensible to ensure this becomes a string that is
+unique among all notes in all decks a user has, so the example program
+the string ‘FLAWFUL_EX1_’ to the front to create the note ID in
+the output file.
+
+## EN1
+
+English word or words. If the verb takes an object, the object or
+prepositional complement, this is usually included in parentheses
+after the verb.
+
+## PART_OF_SPEECH
+
+One-character code indicating the part of speech. For example, we
+use ‘N’ (noun), ‘V’, (verb), ‘E’ (expression), ‘O’
+(number), ‘P’ (pronoun), ‘A’ for everything else (adjectives,
+adverbs, prepositions, conjunctions, etc…).
+
+## CAT
+
+Vocabulary category (language-independent). This is
+language-independent in the sense that for the note for 'lion', a
+valid category is 'ANIMAL', but invalid categories would be 'English
+words starting with L', 'German weak nouns', etc... It is OK if a word
+has other meanings that don't match the value of this. For example,
+'snake' has value 'ANIMAL', but we might give translations of other
+meanings of 'snake' or we might give other meanings of a translation of
+'snake' in the appropriate field. We validate this against a look-up
+table and generate tags of the form ‘cat_[value]’ for each entry
+in this comma-delimited list, but we have not yet shared this code
+in the example or package.
+
+## DE_CAT
+
+Vocabulary category (German). This assigns records to categories
+based on characteristics of German words. For example, 'DDO' is used
+if any German verb in the DE1 field of the note takes a dative direct
+object. We validate this against a look-up table and generate tags
+of the form ‘cat_[value]’ for each entry in this comma-delimited
+list, but we have not yet shared this code in the example or package.
+
+## ALLCH
+
+Chapters and sections from
+[Deutsch im Blick](https://coerll.utexas.edu/dib/) or
+[Grimm Grammar](https://coerll.utexas.edu/gg/) that the words were
+taken from. This field is not used in the example program. Nevertheless,
+the field is provided to illustrate that when notes contain
+multiple words and words can appear in multiple chapters, it becomes
+messy to link words to chapters using a single field. For this reason,
+we recommend assigning most chapters using reference lists.
+
+## DECH
+
+Chapter field used by the example program. Although we note in the
+discussion for ALLCH above the limitations of assigning the chapter
+in the input notes file, we do find it to be useful for words not in
+a reference list, or when we want to study a word earlier than the
+chapter assigned in the reference list. In the example input notes
+file, one note has value populated to illustrate the functionality.
+
+## DE_EN_ADD
+
+Additional prompts for the German words. These will be printed on
+the front of the flashcard along with EN_1 and PART_OF_SPEECH. This
+typically contains the English translations of the German additional
+words or expressions to be translated in the DE3 field for the note,
+but it might also be hints for the DE1 answer.
+
+## DE1
+
+Primary German answer, comma-delimited. This is the German translation
+of EN1. It is not required there be the same number of comma-delimited
+tokens in this field as there are in EN1. Words used in Germany
+should be included in this field, unless the description in EN1
+makes it clear that this is a non-German term. Words used in Austria
+or Switzerland should be put in AT1 or SD1, respectively. Words not
+used in all three countries, will be followed in this field by '(D)',
+'(D/A)', or '(D/CH)' to indicate the country or countries it is used in, although
+this indication is likely incomplete and is often only populated when
+AT1 or SD1 is populated.
+
+We mark with ‘°’ answers that we consider optional. For example,
+sometimes a card has many translations of the same English word, and
+as a result the flashcard has more information than it is practical to
+remember. As noted in the comments for DE3, we may in the future add
+code that automatically generates flashcards with the German word as
+the answer and the English word as prompt. (We prefer at lower levels
+flashcards with English as the prompt and German as the answer.) There
+is also example code in the package to automatically create a prompt
+for use on the front of a flashcard showing the number of required
+answers (=tokens not marked with °) and number of total answers, e.g.,
+(‘2/3’).
+
+* **Nouns**: We include the definite article, unless the noun isn’t
+usually used with a definite article (e.g., many country names). If
+the noun takes a prepositional complement, this may be included
+in parentheses after the noun if the corresponding prepositional
+complement is in the EN1 field. Otherwise, we place the prepositional
+complement would be in DE3.
+
+* **Adjectives**: If the adjective takes a prepositional complement,
+this may be included in parentheses after the noun if the corresponding
+prepositional complement is in the EN1 field. Otherwise, we place
+the prepositional complement would be in DE3.
+
+* **Prepositions**: We include the case the object takes in brackets
+following the preposition, e.g., ‘[acc.]’, [dat.]’, ‘[gen.]’,
+‘[acc./dat.]’.
+
+* **Verbs**: We include the infinitive form. In addition, we include
+verbal complements as follows:
+
+  - For non-reflexive verbs, we indicate in parentheses after
+  the infinitive the objects taken, with ‘/’ separating
+  alternatives. If there are many alternatives, we recommend putting
+  only one or two here and putting the rest in DE3 with prompts
+  in DE_EN_ADD. For example ‘(jdm/etw D)’, ‘(jdn)’. We use
+  ‘ZUS’ as shorthand for ‘etw zu tun’, and ‘~ dass’ if
+  the verb can take a clausal object beginning with dass. If the
+  verb takes a prepositional complement, we sometimes use A, G, or D
+  to indicate the case of the object for readability, if we feel it
+  isn’t necessary to indicate whether the object is ‘etwas’ or
+  some form of ‘jemand’. Optional objects are in brackets inside
+  the parentheses.
+
+  - For reflexive verbs, we present the reflexive object and any
+  complements before the verb (since that is the correct order for
+  the infinitive). Brackets still indicate optional objects, but if
+  the verb can exist with  or without ‘sich’, we do not bracket
+  ‘sich’ and instead have a token for each variant. ‘sich putzen,
+  putzen ([jdn/etw])’. If the reflexive verb also has a prepositional
+  complement, e.g., ‘sich an etw A erinnern’, it may be necessary
+  to include the desired headword the note should be matched to in
+  DE_XREF, which in this case would be ‘sich erinnern’ and/or
+  ‘erinnern’, depending on the convention used by the reference
+  lists and audio files.
+
+Finally, we do note that while we have made this field comma-delimited,
+this is problematic when expressions contain commas. For example,
+‘it’s nice to meet you’ translates to ‘es ist nett, Sie kennen
+zu lernen’. We replace the comma with a dash in our input notes in
+this case, but a potential better solution would be to allow quoting
+of non-delimiter commas in the input notes. Users could choose to
+use semi-colon as a delimiter instead, but at least for now, the
+`check_de2_problems` function only supports a comma-delimited DE1.
+
+## DE_PRONUN
+
+Pronunciation notes. For selected words some pronunciation
+  information is given. This is usually an indication of the stressed
+  vowel or whether an '-ie' ending is one syllable (IPA: ‘i:’)
+  or two (IPA: -i̯ə). For short vowels, `‘[v]’` is converted to a
+  vowel with an underdot as a pre-composed character (if it exists) and
+  otherwise by putting character U+0323 after the vowel `'v'`. 
+  For long vowels, `'[[v]]'` is replaced with `'<u>v</u>'` to generate
+  underlined text in the flashcards. This field
+  is not meant to be populated for every word or note, only problematic
+  ones, although we do try add all words ending in '-ie' or beginning
+  with the prefix 'un-'.  Other than the '-ie' and 'un-' words, foreign words
+  are most likely to be included, since they may inherit the stress
+  pattern or other pronunciation irregularities from the original
+  language. Other pronunciation notes are included here if necessary.
+
+## DE2
+
+Secondary German answer, comma or semi-colon delimited, as
+described below. This field contains plural forms for nouns,
+irregular comparatives and superlatives for adjectives, and the
+three principal parts for verbs (or for more advanced verbs, an
+indication if the verb is strong or weak). For nouns and verbs the
+field should be tokenized.
+
+* **Nouns**
+  - Nominative plural endings are given.
+   '-' indicates that the plural is the same as the nominative
+   singular.  '\_', '___' and '<>' all (equivalently) mean there is
+   no plural, perhaps because the plural was given in DE1 or the
+   singular form in DE1 is not declinable. Double quotation marks are
+   not used as abbreviation for an umlaut, the word or ending is in
+   such cases written in its entirety. Some or all plural forms are
+   sometimes written in their entirety if DE1 has a lot of tokens,
+   to make more clear the plural form for the various DE1 entries.
+  - Weak masculine nouns have ‘[n-dekl]’ or ‘[n-dgs]’ added
+  after the plural ending. (The latter is
+   used if the genitive singular has an '-s' added after the
+   -n). Masculine nouns whose plural ends in ‘-en’ or ‘-n’
+   have ‘[not: n-dekl]’ added when they are not weak nouns.
+  - This is a comma-delimited field with the same number of tokens
+  as the
+   comma-delimited DE1 variable, except, if DE1 contains the string
+   '(in)' (e.g., 'der Nachbar(in)') and has only one token, then
+   two tokens are expected in DE2 (i.e., the masculine and feminine
+   plural should be given). If DE1 has more than one token, then only
+   the masculine form is given in DE2 and ';' is used as a delimiter.
+  - The plural for nouns that decline as adjectives is entered as
+  '-n/-'. These are entered in DE1
+   matching the template 'der/die Verwandte(r)'.
+  - '⇐' (left arrow) is used as a shorthand to fill a token if
+  the plural
+   has already been given for a previous token with the same
+   ending. Here, ending refers to the last word in a compound word
+   but doesn't refer to suffixes like '-keit' or '-ung'. For example,
+   for DE1 = 'der Mann, der Ehemann', DE2 = 'Männer, ⇐' instead
+   of the redundant 'Männer, -männer'. This shorthand isn't used
+   if DE1 has a lot of tokens.
+
+* **Verbs**
+  - Words in early chapters list the three ‘principal parts’ of the
+  verbs, i.e., the 3rd person singular present, third person singular
+  past, and the past participle (including ‘ist’ or ‘hat/ist’
+  if the/a helper is ‘sein’).  - If there are multiple verbs in
+  DE1, then this field is
+   semicolon-delimited with the same number of tokens as tokens
+   in DE1.  There is a check for this in `check_de2_problems`.
+  - The abbreviations 'sg:' and 'wk:' are sometimes used to mark
+  strong and
+   weak verbs even when the principal forms are provided.
+  - Especially for for more advanced words, we may simply indicate
+  'wk', 'sg',
+   'mix', or 'irr' as the whole token.  - 'wk' is used even for new
+   verbs, as it provides sufficient
+     information on how the verb should be conjugated, assuming the
+     user is familiar with separable/inseparable prefixes, verbs
+     ending in '-ieren', etc...
+   - 'sg' as a stand-alone token is used if the strong endings for
+   the verb
+     are provided in another token, or if the ending is common.
+   - 'mix' as a shorthand is similar to 'sg', but is used when the
+   base of the verb is
+     mixed-declension verbs (bringen, denken, etc...).
+   - 'irr' the verb is a common irregular verb (sein, haben). In
+   this case,
+     the principal forms are never listed.
+   - The above stand-alone abbreviations should always provide at
+   least the
+     first principal form (er present tense) if the verb begins with
+     a prefix that can be separable or inseparable: über, unter, um,
+     durch, wieder, wider, hinter. There is also a check for this in
+     `check_de2_problems`.
+
+## DE3
+
+Tertiary German answer, semi-colon delimited. This contains usage
+notes and expressions, variants,
+  etc... of the headwords. Parsing of tokens is only done (1) to
+  match tokens to reference lists or audio files, or (2) [future
+  implementation] to check the number of tokens matches the number of
+  tokens in DE_EN_ADD, if any entry in DE3 or DE_EN_ADD is marked with
+  a '°'. The rationale for (2) is that we may automatically generate
+  additional flashcards where the entry in DE3 is the prompt-side,
+  and the entry from DE_EN_ADD is the answer-side. If entries in DE1
+  are marked with '°', there might be entries in this field of the
+  format 'x=y', where x and y represent positions in DE1. For example,
+  '3=1' means the third token in DE1 has the same meaning as the first,
+  and we may (in the future) generate a flashcard with the third entry
+  from DE1 as the Question and the first entry as the Answer. We also
+  use ‘x≈y’ to indicate similar, but not identical, meaning,
+  with the same possible future functionality.
+
+Additional information may follow ‘x=y’ in
+  parentheses, and we will likely also pass this through to the
+  flashcard answer.
+
+  Usage notes give other meanings that can be obtained from the
+  headword.  Numbers refer to the entry position in DE1. Sometimes or
+  often, the additional meaning takes different complements, in which
+  case these are provided in parentheses using the same format in DE1,
+  although the English complement may be omitted if the meaning can
+  be inferred without it.
+
+We do feel that we might have been better off splitting any answers
+to prompts from DE_EN_ADD into a separate field instead of mixing
+them with usage notes. Similarly, while DE_EN_ADD usually contains
+the prompts for DE3, it sometimes also contains hints for DE1, and
+these also would likely be better off as separate fields. This would
+give fields where each prompt for DE3 can be matched with the token
+of its answer (and could yield clearer presentation options, e.g.,
+in tabular format).
+
+## DE_CONF
+
+German words that we may or do confuse with this word. This
+  includes verbs with the same base or words that are similar in
+  the sense of almost the same letters, even if etymologically
+  different. The general idea here is that when one studies a card,
+  one should not try to make oneself produce the information in this
+  field. But, if one gets the card wrong, then it is easy to check what
+  the right answer is. We do not recommend assigning chapter to the
+  note based on the words in this list, nor do we recommend producing
+  audio for words in this list.  If we want an entry here that is is
+  long and used multiple places in the input file, we usually use an
+  abbreviation in the input file that is replaced by the full string
+  by the Python program. For example, we might have 'VBZIEHEN' here in
+  the input file and replace it with a string that has all the German
+  verbs that have 'ziehen' as a base and their English definitions.
+
+## DE_XREF
+
+German headword cross-references, semi-colon delimited. This should
+be populated with the headword from the
+  reference when the headword cannot be determined by parsing the
+  token using a simple parsing function, or when a reference list
+  has chosen a headword variant that doesn’t match the parsing
+  results. The same applies when matching to audio files, but for
+  brevity, we only refer to reference lists in the remainder of
+  this field note. In the context of these examples, it’s useful
+  to remember that a reasonable default parsing function to obtain
+  the potential headword is to remove any definite article at the
+  beginning of the token, and then take the part of the token before
+  the first bracket, left parenthesis, or comma.
+
+  Reasons for mismatch between the input notes and reference lists
+  include: (1) DE1/DE3 has a reflexive pronoun before the verb, while
+  a reference list might have put it in parentheses after the verb;
+  (2) inconsistent recording of adjectives or determiners that don't
+  have a predicate form (DE1 = ‘welch-’, while the reference list
+  has ‘welcher’); (3) word only used in a set expression and the
+  expression itself is in DE1/DE3, while the word is in the reference
+  list; (4) adjectives where the spreadsheet has '*adjective*' recorded
+  and the external list has '*adjective* sein' or vice-versa; (5)
+  spreadsheet has headword in singular and external list has plural,
+  or vice-versa; (6) variance in how pairs of adverbs/conjunctions are
+  recorded (e.g., 'entweder … oder …’ vs ‘entweder ... oder
+  ...’ vs ‘entweder oder’, where the first two phrases differ
+  in that the first uses the pre-composed Unicode character U+2026
+  and the second uses ‘.’).
+
+  This field is usually just the headword(s) as recorded in the
+  external list, delimited by semi-colons. However, it we do mark
+  some verbs with a parenthetical note when the verb only exists
+  in the reflexive form. This is useful to know because we do not
+  want to put a reflexive verb in this field without making sure any
+  non-reflexive definitions are also contained in the spreadsheet.
+
+  Note that the current example program does not use the DE_XREF
+  field to assign the chapter (i.e., it has the matching element of
+  the `assign_chapter` parameter to `tag_audio_and_markup` set to
+  `False`. However, in practice, one will usually want to have two
+  fields. One where this is `True`, and the other (like DE_XREF_NOCHAP)
+  is `False`, where DE_XREF is used more than DE_XREF_NOCHAP.
+
+## DE_XREF_NOCHAP [Future]
+
+German cross-references without chapter assignment, semi-colon
+delimited. This currently doesn’t exist in the example, but it will
+be added in the near future. It functions like DE_XREF, but can be used
+when the headwords should not be used for chapter assignment. (That
+is, for this field, the appropriate element of the `assign_chapter`
+parameter to `tag_audio_and_markup` should be `False`.) This can be
+useful if there is a verb with a simple meaning introduced in one
+chapter and a second meaning introduced in a much later chapter. We
+don’t want the second note to be assigned the same chapter as the
+first note, so we enter the word in DE1 in the second note in such
+a way that it gives a lookup key that does not match the headword
+for the earlier chapter. However, the second lookup key might not
+match the audio files either. In this field, we can put a headword
+for linking to the audio files without assigning the chapter.
+
+## DIB_SENTENCES
+
+Example sentence(s) from *Deutsch im Blick* or *Grimm Grammar*, semi-colon delimited. We
+sometimes use audio from complete sentences taken from *Deutsch im
+Blick* or *Grimm Grammar*. The text is stored in this field. It is
+separate from DE3 because (1) inclusion in DE3 makes it hard to read,
+and (2) we include the sentences purely as audio examples and do not
+include the sentence as a flashcard answer we must produce. If users
+have example sentences from reference lists, we recommend they store
+example sentences in the reference lists and do not put them in their
+input notes file. See the DE_SENTENCES field in the example program
+for an example that uses sentences from reference lists.
+
+## AT1
+
+Words specific to Austria, comma-delimited. We put information that
+  would normally go in DE2 in parentheses after each word if necessary.
+  We do not currently use the ° marker in this field, and the example
+  program does not support such use.The example program has code where
+  a prompt is automatically generated with the number of words in the
+  answer from DE1, AT1, and SD1 (e.g., ‘2/3 + A:1’) indicates two
+  required words in DE1, one optional word in DE1, and one word in AT1.
+
+## SD1
+
+Words specific to Switzerland, comma-delimited. Like AT1, but words
+specific to Switzerland. See AT1 for details.
+
+## COMMENTS
+
+Comments. This field is in the input notes file and is meant to
+explain the point(s)-of-emphasis for the included notes for package
+users working through the example. It is not a field we would include
+when studying.
+
+# Example 1 Output File Structure
+
+The following fields are new in the output or modified from the
+input. Other fields in the example are passed through unmodified to
+the output.
+
+* **NOTE_ID**: ‘FLAWFUL_EX1_’ appended to the front of
+INPUT_NOTE_ID.
+
+* **DE_TARGET_NUMBER**: New field representing a string giving the
+number of required answers in DE1, optional answers in DE1, answers
+in AT1, and answers in CH1 (e.g., in format '2/3 + A: 1’ or
+‘2 + A/CH: 1’).
+
+* **DE1_AT1_SD1_COLOR**: Tokens from DE1, AT1, and SD1 where each
+token has an HTML font tag added indicating the reference list with
+the minimum chapter the word was found in (or no tag added for tokens
+not in any reference list). The HTML style can then be set in Anki
+to change the color of the text according to the tag.
+
+* **DE3_COLOR**: Tokens in DE3 updated with tags, as described above
+for DE1, AT1, and SD1.
+
+* **DE_XREF_COLOR**: Tokens in DE_XREF updated with tags, as described
+above for DE1, AT1, and SD1.
+
+* **CHAPTER**: Minimum calculated chapter for the note as the minimum
+from DECH and across all reference lists a headword from the note
+was found in (for DE1, AT1, SD1, DE3, and DIB_SENTENCES).
+
+* **DE_AUDIO**: String with Anki syntax to play audio file(s) for all
+the headwords with audio found in DE1, AT1, SD1, DE3, DIB_SENTENCES,
+and DE_XREF.
+
+* **DE_NO_AUDIO**:  ‘no audio’ if DE_AUDIO is an empty string,
+and ‘’ otherwise.
+
+* **DE_PRONUN**: DE_PRONUN updated, converting `‘[[v]]’` to
+`‘<u>v</u>’` (to show long vowels with underlining) and `‘[v]’`
+to a vowel with an underdot as a pre-composed character (if it exists)
+and otherwise by putting character U+0323 after the vowel v.
+
+* **DE_CONF**: DE_CONF updated, converting ‘VBZIEHEN’ to a string
+with all the German words in the example with ‘ziehen’ as a base,
+along with their English definitions.
+
+* **DE_SENTENCES**: All sentences found in the reference list(s)
+for a given word in a single HTML string as an unordered list or lists.
+
+* **Tags**: Tags of form ‘Ch[N]’ for all chapters in DECH and
+‘FC[N]’ for the first chapter from DECH or any reference list
+the word appears in, and ‘In[list_id]’ for the reference lists
+the words appear in.
+
+# Flashcards
+
+Using the output notes file, flashcards can then be created with EN1,
+PART_OF_SPEECH, DE_TARGET_NUMBER, and DE_EN_ADD on the front. The back
+of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
+DE2, DE_PRONUN, DE3_COLOR, DE_XREF_COLOR, DE_AUDIO, DE_CONF,
+DE_SENTENCES, DIB_SENTENCES, and DE_NO_AUDIO.
