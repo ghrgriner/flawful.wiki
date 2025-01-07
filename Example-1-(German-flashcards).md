@@ -8,8 +8,9 @@ All variable names in the input and output notes file are presented
 in upper-case on this page for readability, although they are in
 lower-case in the example program and input and output text files.
 
-Example 1 is distributed with the package. The input data is
-available in `src/flawful/data/example1` and the program is 
+Example 1 is distributed with the package. The input data is available
+at 
+[src/flawful/data/example1/input_notes.txt](../blob/main/src/flawful/data/example1/input_notes.txt) and the program is 
 available at `src/flawful/examples/example1.py`.
 
 # Example 1 Input File Structure
