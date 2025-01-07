@@ -353,21 +353,13 @@ be populated with the headword from the
   want to put a reflexive verb in this field without making sure any
   non-reflexive definitions are also contained in the spreadsheet.
 
-  Note that the current example program does not use the DE_XREF
-  field to assign the chapter (i.e., it has the matching element of
-  the `assign_chapter` parameter to `tag_audio_and_markup` set to
-  `False`. However, in practice, one will usually want to have two
-  fields. One where this is `True`, and the other (like DE_XREF_NOCHAP)
-  is `False`, where DE_XREF is used more than DE_XREF_NOCHAP.
-
-## DE_XREF_NOCHAP [Future]
+## DE_XREF_IGNORE_CH
 
 German cross-references without chapter assignment, semi-colon
-delimited. This currently doesn’t exist in the example, but it will
-be added in the near future. It functions like DE_XREF, but can be used
+delimited. This functions like DE_XREF, but can be used
 when the headwords should not be used for chapter assignment. (That
 is, for this field, the appropriate element of the `assign_chapter`
-parameter to `tag_audio_and_markup` should be `False`.) This can be
+parameter to `tag_audio_and_markup` is `False`.) This can be
 useful if there is a verb with a simple meaning introduced in one
 chapter and a second meaning introduced in a much later chapter. We
 don’t want the second note to be assigned the same chapter as the
@@ -438,6 +430,9 @@ for DE1, AT1, and SD1.
 * **DE_XREF_COLOR**: Tokens in DE_XREF updated with tags, as described
 above for DE1, AT1, and SD1.
 
+* **DE_XREF_IGNORE_CH**: Tokens in DE_XREF_IGNORE_CH updated with tags,
+as described above for DE1, AT1, and SD1.
+
 * **CHAPTER**: Minimum calculated chapter for the note as the minimum
 from DECH and across all reference lists a headword from the note
 was found in (for DE1, AT1, SD1, DE3, and DIB_SENTENCES).
@@ -471,5 +466,5 @@ the words appear in.
 Using the output notes file, flashcards can then be created with EN1,
 PART_OF_SPEECH, DE_TARGET_NUMBER, and DE_EN_ADD on the front. The back
 of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
-DE2, DE_PRONUN, DE3_COLOR, DE_XREF_COLOR, DE_AUDIO, DE_CONF,
-DE_SENTENCES, DIB_SENTENCES, and DE_NO_AUDIO.
+DE2, DE_PRONUN, DE3_COLOR, DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR,
+DE_AUDIO, DE_CONF, DE_SENTENCES, DIB_SENTENCES, and DE_NO_AUDIO.
