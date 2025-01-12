@@ -9,7 +9,7 @@ To summarize, we recommend allowing DE1 to contain multiple German
 words with the same English meaning, but we have not described how
 many words to include. We also recommend that DE3 contain expressions,
 closely related words, or alternate definitions for the words in DE1,
-with the prompts for these answers in DE_EN_ADD.
+with the prompts for these answers in DE3_PROMPT.
 
 We describe here some principles for adding words and
 expressions to DE3. We do not describe DE2 on this page, as [we
@@ -26,10 +26,10 @@ text file.
 For early chapters, we recommend the following contents:
 
 * If the word is a month or season, add ‘im ~’ to DE3 and ‘in
-~’ to EN_DE_ADD.
+~’ to DE3_PROMPT.
 
 * If the word is a day of the week, add ‘am ~’ to DE3 and ‘on
-~’ to EN_DE_ADD.
+~’ to DE3_PROMPT.
 
 * If the word is a location in a city, add the expressions ‘I am
 at/in the ~’, ‘I go to the ~’, in order to learn the appropriate
@@ -52,7 +52,7 @@ these expressions, but it doesn’t seem necessary to add for all.
 * If the verb is reflexive, add an expression or phrase in DE3 where
 the verb is conjugated to practice the correct order. For example,
 DE1 = ‘sich freuen auf etw A’, DE3 = ‘ich freue mich auf ...’,
-DE_EN_ADD = ‘I am looking forward to …’.
+DE3_PROMPT = ‘I am looking forward to …’.
 
 * It is relatively common for reference lists to include example
 complete sentences for each word in the list (e.g., the Goethe

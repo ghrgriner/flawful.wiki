@@ -1,3 +1,18 @@
+The process below describes how to load the output from Example 1
+into Anki to generate two types of flashcards. The first type
+has the prompts and answers entered on different lines of the
+card and the second uses a table to format the prompts and
+answers. In the examples below, we use the Anki syntax
+
+```
+{{#field_name}}
+...
+{{/field_name}}
+```
+The fields or markup in '...' are only presented if the
+`field_name` field is not empty. For further details, consult
+the [Anki Manual](https://docs.ankiweb.net).
+
 To load the output from Example 1 into Anki:
 
 1. Add a new profile for testing by selecting ‘Switch Profile’
@@ -12,7 +27,8 @@ under the ‘File’ menu.
 fields in the order they appear in the output file. The ‘tags’
 field can be omitted.
 
-5. Close the ‘Fields’ window and select ‘Cards’.
+5. Close the ‘Fields’ window and select ‘Cards’. Rename the card
+to 'One_Line_Per_Field'
 
 6. Select ‘Front Template’ and add the following text:
 
@@ -20,38 +36,94 @@ field can be omitted.
 {{en1}}<br>
 {{part_of_speech}}<br>
 {{de_target_number}}<br>
-{{de_en_add}}
+{{#de1_hint}}
+{{de1_hint}}<br>
+{{/de1_hint}}
+{{#de3_prompt}}
+{{de3_prompt}}<br>
+{{/de3_prompt}}
 ```
 
 7. Select ‘Back Template’ and add the following text:
 
 ```
-{{FrontSide}} <hr id=answer>
+{{FrontSide}}
+
+<br>
+
+<hr id=answer>
+<br>
 {{de1_at1_sd1_color}}<br>
+
+{{#de2}}
 {{de2}}<br>
-<div style='font-family: Liberation Sans; font-size: 14px;'>{{de_pronun}}</div>
-{{de3_color}}
-<div style='font-family: Liberation Sans; font-size: 14px;'>{{de_xref_color}}</div><br>
-{{de_audio}}<br>
-<div style='font-family: Liberation Sans; font-size: 14px;'>{{de_conf}}</div>
-<div style='font-family: Liberation Sans; font-size: 18px; text-align:center;'>{{de_sentences}}</div> 
-<div style='font-family: Liberation Sans; font-size: 18px; text-align:center;'>{{dib_sentences}}</div> 
-<div style='font-family: Liberation Sans; font-size: 14px;'>{{de_no_audio}}</div>
+{{/de2}}
+
+{{#de3_color}}
+{{de3_color}}<br>
+{{/de3_color}}
+<br>
+
+<hr id=additional_info>
+<br>
+{{#de_pronun}}
+<div style='font-size: 14px;'>{{de_pronun}}</div>
+{{/de_pronun}}
+
+{{#de_notes}}
+<div style='font-size: 14px;'>{{de_notes}}</div>
+{{/de_notes}}
+
+{{#de_sentences}}
+<div style='font-size: 18px'>{{de_sentences}}</div>
+{{/de_sentences}}
+
+{{#dib_sentences}}
+<div style='font-size: 18px;'>{{dib_sentences}}</div>
+{{/dib_sentences}}
+
+{{#de_xref_color}}
+<div style='font-size: 14px;'>{{de_xref_color}}</div>
+{{/de_xref_color}}
+<br>
+
+{{#de_conf}}
+<div style='font-size: 14px;'>{{de_conf}}</div><br>
+{{/de_conf}}
+
+<div style='font-size: 14px;'>{{de_audio}}</div>
+<div style='font-size: 14px;'>{{de_no_audio}}</div>
 ```
 
-8. Select ‘Styling’ and add the following text:
-
+8. Select ‘Styling’ and insert the following text:
 ```
+.card {
+ font-family: arial;
+ font-size: 20px;
+ text-align: left;
+ color: black;
+ background-color: white;
+}
+
 .DELA {
-    color: blue;
+	color: blue;
 }
 
 .DELB {
-    color: green;
+	color: green;
 }
 
 .DELC {
-    color: red;
+	color: red;
+}
+
+th, td {
+  padding: 12px;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
 }
 ```
 
@@ -89,3 +161,67 @@ files can be deleted by selecting ‘Delete Unused’ if desired.
 An example flashcard is shown below:
 
 ![Screenshot of an Anki card with 10 rows for face / 'das Gesicht', 1: 'face', 2: 'N', 3: '1', 4: "wash one's ~; ~ cream", 5: 'das Gesicht' (in red font), 6: '-er', 7: 'sich das Gesicht waschen (sich D); die Gesichtscreme (-s)' (second token in red font), 8: 'das Gericht (-e) = dish, meal', 9: a bulleted list of 3 dummy example sentences for 'Gesicht', 10: a bulleted list of 1 dummy example sentence for 'Gesichtscreme'](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card.png)
+
+15. Select 'Tools' > 'Manage Note Types' > 'Cards'. Next to the
+'Card Type' drop-down, select 'Options' and 'Add New Card Type'.
+Name the new card type 'Uses_Table'.
+
+16. Select ‘Front Template’ and add the following text:
+```
+{{de_table_prompt}}<br>
+{{#de3_omitted}}
+{{de3_prompt}}
+{{/de3_omitted}}
+```
+
+17. Select 'Back Template' and add the following text.
+This only differs from Step 7. in the text before the
+'\<hr id=additional_info\>' line. The text is:
+```
+{{de_table_answer}}<br>
+{{#de3_omitted}}
+{{de3_prompt}}<br>
+{{de3_color}}<br>
+{{/de3_omitted}}
+
+<hr id=additional_info>
+<br>
+{{#de_pronun}}
+<div style='font-size: 14px;'>{{de_pronun}}</div>
+{{/de_pronun}}
+
+{{#de_notes}}
+<div style='font-size: 14px;'>{{de_notes}}</div>
+{{/de_notes}}
+
+{{#de_sentences}}
+<div style='font-size: 18px'>{{de_sentences}}</div>
+{{/de_sentences}}
+
+{{#dib_sentences}}
+<div style='font-size: 18px;'>{{dib_sentences}}</div>
+{{/dib_sentences}}
+
+{{#de_xref_color}}
+<div style='font-size: 14px;'>{{de_xref_color}}</div>
+{{/de_xref_color}}
+<br>
+
+{{#de_conf}}
+<div style='font-size: 14px;'>{{de_conf}}</div><br>
+{{/de_conf}}
+
+<div style='font-size: 14px;'>{{de_audio}}</div>
+<div style='font-size: 14px;'>{{de_no_audio}}</div>
+```
+
+An example flashcard is shown below:
+
+![Screenshot of an Anki card with a table with 4 rows and 2 columns in each row / 'das Gesicht', row 1: {'face (N) 1', 'das Gesicht'}, row 2: {'', '-er'}, row 3: {'wash one's ~', 'sich das Gesicht waschen (sich D)', row 4: {'~ cream', 'die Gesichtscreme (-s)'}. The first and fourth rows of the second column are in red font. The card then has a bulleted list of 3 dummy example sentences for 'Gesicht', then a bulleted list of 1 dummy example sentence for 'Gesichtscreme'. The final row of text is 'das Gericht(-e) = dish, meal'.](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card.png)
+
+18. Users can update the 'Styling' section of the 'Cards'
+screen as desired, e.g., to remove borders from the table.
+
+19. When testing is complete, select a card type for use
+and delete the other.
+

@@ -9,9 +9,9 @@ in upper-case on this page for readability, although they are in
 lower-case in the example program and input and output text files.
 
 Example 1 is distributed with the package. The input data is available
-at 
-[src/flawful/data/example1/input_notes.txt](../blob/main/src/flawful/data/example1/input_notes.txt) and the program is 
-available at `src/flawful/examples/example1.py`.
+at
+[src/flawful/data/example1/input_notes.txt](../blob/main/src/flawful/data/example1/input_notes.txt) and the program is
+available at [src/flawful/examples/example1.py](../blob/main/src/flawful/examples/example1.py).
 
 # Example 1 Input File Structure
 
@@ -80,14 +80,6 @@ a reference list, or when we want to study a word earlier than the
 chapter assigned in the reference list. In the example input notes
 file, one note has value populated to illustrate the functionality.
 
-## DE_EN_ADD
-
-Additional prompts for the German words. These will be printed on
-the front of the flashcard along with EN_1 and PART_OF_SPEECH. This
-typically contains the English translations of the German additional
-words or expressions to be translated in the DE3 field for the note,
-but it might also be hints for the DE1 answer.
-
 ## DE1
 
 Primary German answer, comma-delimited. This is the German translation
@@ -123,7 +115,7 @@ complement would be in DE3.
 * **Adjectives**: If the adjective takes a prepositional complement,
 this may be included in parentheses after the noun if the corresponding
 prepositional complement is in the EN1 field. Otherwise, we place
-the prepositional complement would be in DE3.
+the prepositional complement in DE3.
 
 * **Prepositions**: We include the case the object takes in brackets
 following the preposition, e.g., ‘[acc.]’, [dat.]’, ‘[gen.]’,
@@ -136,7 +128,7 @@ verbal complements as follows:
   the infinitive the objects taken, with ‘/’ separating
   alternatives. If there are many alternatives, we recommend putting
   only one or two here and putting the rest in DE3 with prompts
-  in DE_EN_ADD. For example ‘(jdm/etw D)’, ‘(jdn)’. We use
+  in DE3_PROMPT. For example ‘(jdm/etw D)’, ‘(jdn)’. We use
   ‘ZUS’ as shorthand for ‘etw zu tun’, and ‘~ dass’ if
   the verb can take a clausal object beginning with dass. If the
   verb takes a prepositional complement, we sometimes use A, G, or D
@@ -173,7 +165,7 @@ Pronunciation notes. For selected words some pronunciation
   vowel or whether an '-ie' ending is one syllable (IPA: ‘i:’)
   or two (IPA: -i̯ə). For short vowels, `‘[v]’` is converted to a
   vowel with an underdot as a pre-composed character (if it exists) and
-  otherwise by putting character U+0323 after the vowel `'v'`. 
+  otherwise by putting character U+0323 after the vowel `'v'`.
   For long vowels, `'[[v]]'` is replaced with `'<u>v</u>'` to generate
   underlined text in the flashcards. This field
   is not meant to be populated for every word or note, only problematic
@@ -260,6 +252,24 @@ field should be tokenized.
      durch, wieder, wider, hinter. There is also a check for this in
      `check_de2_problems`.
 
+## DE1_HINT
+
+A hint (if necessary) for DE1.
+
+## DE_NOTES
+
+Other notes about the answer. We recommend this contain information
+about alternate meanings for the words in DE1. This field is printed
+on the back side of the card, but it is not parsed in the example
+program. If entries in DE1 are marked with '°', there might be
+entries in this field of the format 'x=y', where x and y represent
+positions in DE1. For example, '3=1' means the third token in DE1
+has the same meaning as the first, and we may (in the future)
+generate a flashcard with the third entry from DE1 as the Question
+and the first entry as the Answer. We also use ‘x≈y’ to indicate
+similar, but not identical, meaning, with the same possible future
+functionality.
+
 ## DE3
 
 Tertiary German answer, semi-colon delimited. This contains usage
@@ -267,17 +277,10 @@ notes and expressions, variants,
   etc... of the headwords. Parsing of tokens is only done (1) to
   match tokens to reference lists or audio files, or (2) [future
   implementation] to check the number of tokens matches the number of
-  tokens in DE_EN_ADD, if any entry in DE3 or DE_EN_ADD is marked with
+  tokens in DE3_PROMPT, if any entry in DE3 or DE3_PROMPT is marked with
   a '°'. The rationale for (2) is that we may automatically generate
   additional flashcards where the entry in DE3 is the prompt-side,
-  and the entry from DE_EN_ADD is the answer-side. If entries in DE1
-  are marked with '°', there might be entries in this field of the
-  format 'x=y', where x and y represent positions in DE1. For example,
-  '3=1' means the third token in DE1 has the same meaning as the first,
-  and we may (in the future) generate a flashcard with the third entry
-  from DE1 as the Question and the first entry as the Answer. We also
-  use ‘x≈y’ to indicate similar, but not identical, meaning,
-  with the same possible future functionality.
+  and the entry from DE3_PROMPT is the answer-side.
 
 Additional information may follow ‘x=y’ in
   parentheses, and we will likely also pass this through to the
@@ -290,14 +293,11 @@ Additional information may follow ‘x=y’ in
   although the English complement may be omitted if the meaning can
   be inferred without it.
 
-We do feel that we might have been better off splitting any answers
-to prompts from DE_EN_ADD into a separate field instead of mixing
-them with usage notes. Similarly, while DE_EN_ADD usually contains
-the prompts for DE3, it sometimes also contains hints for DE1, and
-these also would likely be better off as separate fields. This would
-give fields where each prompt for DE3 can be matched with the token
-of its answer (and could yield clearer presentation options, e.g.,
-in tabular format).
+## DE3_PROMPT
+
+Prompts for the tokens in DE3. This should be a semi-colon delimited
+field that is the same length as DE3. In the example the prompts are
+written in English, but German prompts could also be used.
 
 ## DE_CONF
 
@@ -315,6 +315,34 @@ German words that we may or do confuse with this word. This
   by the Python program. For example, we might have 'VBZIEHEN' here in
   the input file and replace it with a string that has all the German
   verbs that have 'ziehen' as a base and their English definitions.
+
+## AT1
+
+Words specific to Austria, comma-delimited. We put information that
+  would normally go in DE2 in parentheses after each word if necessary.
+  We do not currently use the '°' marker in this field, and the example
+  program does not support such use.The example program has code where
+  a prompt is automatically generated with the number of words in the
+  answer from DE1, AT1, and SD1 (e.g., ‘2/3 + A:1’) indicates two
+  required words in DE1, one optional word in DE1, and one word in AT1.
+
+## SD1
+
+Words specific to Switzerland, comma-delimited. Like AT1, but words
+specific to Switzerland. See AT1 for details.
+
+## DIB_SENTENCES
+
+Example sentence(s) from *Deutsch im Blick* or *Grimm Grammar*, semi-colon delimited. We
+sometimes use audio from complete sentences taken from *Deutsch im
+Blick* or *Grimm Grammar*. The text is stored in this field. It is
+separate from DE3 because (1) inclusion in DE3 makes it hard to read,
+and (2) we include the sentences purely as audio examples and do not
+include the sentence as a flashcard answer we must produce. If users
+have example sentences from reference lists, we recommend they store
+example sentences in the reference lists and do not put them in their
+input notes file. See the DE_SENTENCES field in the example program
+for an example that uses sentences from reference lists.
 
 ## DE_XREF
 
@@ -370,34 +398,6 @@ for the earlier chapter. However, the second lookup key might not
 match the audio files either. In this field, we can put a headword
 for linking to the audio files without assigning the chapter.
 
-## DIB_SENTENCES
-
-Example sentence(s) from *Deutsch im Blick* or *Grimm Grammar*, semi-colon delimited. We
-sometimes use audio from complete sentences taken from *Deutsch im
-Blick* or *Grimm Grammar*. The text is stored in this field. It is
-separate from DE3 because (1) inclusion in DE3 makes it hard to read,
-and (2) we include the sentences purely as audio examples and do not
-include the sentence as a flashcard answer we must produce. If users
-have example sentences from reference lists, we recommend they store
-example sentences in the reference lists and do not put them in their
-input notes file. See the DE_SENTENCES field in the example program
-for an example that uses sentences from reference lists.
-
-## AT1
-
-Words specific to Austria, comma-delimited. We put information that
-  would normally go in DE2 in parentheses after each word if necessary.
-  We do not currently use the '°' marker in this field, and the example
-  program does not support such use.The example program has code where
-  a prompt is automatically generated with the number of words in the
-  answer from DE1, AT1, and SD1 (e.g., ‘2/3 + A:1’) indicates two
-  required words in DE1, one optional word in DE1, and one word in AT1.
-
-## SD1
-
-Words specific to Switzerland, comma-delimited. Like AT1, but words
-specific to Switzerland. See AT1 for details.
-
 ## COMMENTS
 
 Comments. This field is in the input notes file and is meant to
@@ -427,6 +427,22 @@ to change the color of the text according to the tag.
 
 * **DE3_COLOR**: Tokens in DE3 updated with tags, as described above
 for DE1, AT1, and SD1.
+
+* **DE_TABLE_ANSWER**: A string containing an HTML table with the
+prompts and answers. The first row has EN1, PART_OF_SPEECH, and
+DE_TARGET_NUMBER in the first column and DE1_AT1_SD1_COLOR in the
+second. The second row has DE2 in the second column and is not
+printed if DE2 is empty. Additional rows have tokens from DE3_PROMPT
+in the first column and tokens from DE3_COLOR in the second column.
+The additional rows are not added if the number of tokens in these
+two fields are not equal. In this case, DE_OMITTED is set to 'Y'.
+
+* **DE_TABLE_PROMPT**: Like DE_TABLE_ANSWER, but the second column
+is empty.
+
+* **DE3_OMITTED**: 'Y' if DE3 or DE3_PROMPT contained data but were
+omitted from DE_TABLE_PROMPT and DE_TABLE_ANSWER because the number
+of tokens in DE3 and DE3_PROMPT did not match.
 
 * **DE_XREF_COLOR**: Tokens in DE_XREF updated with tags, as described
 above for DE1, AT1, and SD1.
@@ -465,7 +481,17 @@ the words appear in.
 # Flashcards
 
 Using the output notes file, flashcards can then be created with EN1,
-PART_OF_SPEECH, DE_TARGET_NUMBER, and DE_EN_ADD on the front. The back
-of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
-DE2, DE_PRONUN, DE3_COLOR, DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR,
-DE_AUDIO, DE_CONF, DE_SENTENCES, DIB_SENTENCES, and DE_NO_AUDIO.
+PART_OF_SPEECH, DE_TARGET_NUMBER, DE1_HINT, and DE3_PROMPT on the front.
+The back of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
+DE2, DE3_COLOR, DE_PRONUN, DE_NOTES, DE_SENTENCES, DIB_SENTENCES,
+DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR, DE_CONF, DE_AUDIO, and DE_NO_AUDIO.
+
+Alternatively, the front of the cards can be DE_TABLE_PROMPT, followed
+by DE3_PROMPT (only if DE3_OMITTED is populated). The back of the cards
+can be DE_TABLE_ANSWER, followed by DE3_PROMPT and DE3_COLOR (again,
+only if DE3_OMITTED is populated). The back then concludes with the fields
+DE_PRONUN to DE_NO_AUDIO listed in the previous paragram.
+
+Detailed instructions for creating Anki decks in either of the above
+formats are located at
+[Loading Example 1 Output into Anki](Loading-Example-1-Output-into-Anki).
