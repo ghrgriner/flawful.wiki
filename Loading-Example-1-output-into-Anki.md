@@ -162,6 +162,9 @@ An example flashcard is shown below:
 
 ![Screenshot of an Anki card with 10 rows for face / 'das Gesicht', 1: 'face', 2: 'N', 3: '1', 4: "wash one's ~; ~ cream", 5: 'das Gesicht' (in red font), 6: '-er', 7: 'sich das Gesicht waschen (sich D); die Gesichtscreme (-s)' (second token in red font), 8: 'das Gericht (-e) = dish, meal', 9: a bulleted list of 3 dummy example sentences for 'Gesicht', 10: a bulleted list of 1 dummy example sentence for 'Gesichtscreme'](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card.png)
 
+The remaing steps describe the creation of the second card type,
+which presents the prompts and answers in a table.
+
 15. Select 'Tools' > 'Manage Note Types' > 'Cards'. Next to the
 'Card Type' drop-down, select 'Options' and 'Add New Card Type'.
 Name the new card type 'Uses_Table'.
@@ -176,7 +179,7 @@ Name the new card type 'Uses_Table'.
 
 17. Select 'Back Template' and add the following text.
 This only differs from Step 7. in the text before the
-'\<hr id=additional_info\>' line. The text is:
+`<hr id=additional_info>` line. The text is:
 ```
 {{de_table_answer}}<br>
 {{#de3_omitted}}
@@ -217,7 +220,7 @@ This only differs from Step 7. in the text before the
 
 An example flashcard is shown below:
 
-![Screenshot of an Anki card with a table with 4 rows and 2 columns in each row / 'das Gesicht', row 1: {'face (N) 1', 'das Gesicht'}, row 2: {'', '-er'}, row 3: {'wash one's ~', 'sich das Gesicht waschen (sich D)', row 4: {'~ cream', 'die Gesichtscreme (-s)'}. The first and fourth rows of the second column are in red font. The card then has a bulleted list of 3 dummy example sentences for 'Gesicht', then a bulleted list of 1 dummy example sentence for 'Gesichtscreme'. The final row of text is 'das Gericht(-e) = dish, meal'.](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card.png)
+![Screenshot of an Anki card with a table with 4 rows and 2 columns in each row / 'das Gesicht', row 1: {'face (N) 1', 'das Gesicht'}, row 2: {'', '-er'}, row 3: {'wash one's ~', 'sich das Gesicht waschen (sich D)', row 4: {'~ cream', 'die Gesichtscreme (-s)'}. The first and fourth rows of the second column are in red font. The card then has a bulleted list of 3 dummy example sentences for 'Gesicht', then a bulleted list of 1 dummy example sentence for 'Gesichtscreme'. The final row of text is 'das Gericht(-e) = dish, meal'.](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card-With-Table.png)
 
 18. Users can update the 'Styling' section of the 'Cards'
 screen as desired, e.g., to remove borders from the table.
