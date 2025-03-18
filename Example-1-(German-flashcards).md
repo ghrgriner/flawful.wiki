@@ -69,8 +69,8 @@ in the example or package.
 it by hand. Probably the most important use-case is to identify words
 here useful for the user's career. In that case, it would probably
 be useful to be able to, say, review such words before a job interview.
-But, if a user makes a flag to identify these words for their career,
-they should not feel obliged to categorize all the other words.
+But, if a user completes this field to identify relevant words for
+their career, they should not feel obliged to categorize all the other words.
 
 ## DE_CAT
 
@@ -337,7 +337,7 @@ is a verb or adjective), etc...
   match tokens to reference lists or audio files, (2) to check that
   DE3 and DE3_PROMPT have the same number of tokens (if they don't,
   we will not put them in the table format below), (3) check that
-  if either the prompt or answer is flagged, the other is as well,
+  if either the prompt or answer is [flagged](Flagging-Synonyms), the other is as well,
   (4) check that flagged tokens don't contain `~`, so that we can
   automatically generate a card for each flagged token, if desired.
 
