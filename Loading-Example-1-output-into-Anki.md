@@ -223,7 +223,22 @@ An example flashcard is shown below:
 ![Screenshot of an Anki card with a table with 4 rows and 2 columns in each row / 'das Gesicht', row 1: {'face (N) 1', 'das Gesicht'}, row 2: {'', '-er'}, row 3: {'wash one's ~', 'sich das Gesicht waschen (sich D)', row 4: {'~ cream', 'die Gesichtscreme (-s)'}. The first and fourth rows of the second column are in red font. The card then has a bulleted list of 3 dummy example sentences for 'Gesicht', then a bulleted list of 1 dummy example sentence for 'Gesichtscreme'. The final row of text is 'das Gericht(-e) = dish, meal'.](https://github.com/ghrgriner/flawful/blob/main/img/Anki-Example-Card-With-Table.png)
 
 18. Users can update the 'Styling' section of the 'Cards'
-screen as desired, e.g., to remove borders from the table.
+screen as desired. For example, we highlight the `de_pronun` field with a pink background when it's populated.
+
+On the `Back Template` tab:
+```
+{{#de_pronun}}
+<div class='pronun'>{{de_pronun}}</div>
+{{/de_pronun}}
+```
+
+On the `Styling` tab:
+```
+.pronun {
+  background-color: pink;
+  display:inline-block;
+}
+```
 
 19. When testing is complete, select a card type for use
 and delete the other.
