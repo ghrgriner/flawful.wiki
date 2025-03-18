@@ -335,7 +335,22 @@ notes and expressions, variants,
   tokens in DE3_PROMPT, if any entry in DE3 or DE3_PROMPT is marked with
   a '°'. The rationale for (2) is that we may automatically generate
   additional flashcards where the entry in DE3 is the prompt-side,
-  and the entry from DE3_PROMPT is the answer-side.
+  and the entry from DE3_PROMPT is the answer-side. For brevity, 
+  we use '~' to indicate where the headword goes in the expression
+  (as long as it is not ambiguous).
+
+- Example:
+  - DE3 contains `der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen; der Armut entkommen/entfliehen; der Realität entfliehen`
+  - DE3_PROMPT contains `the culprit escaped the police/(his pursuers)/(from prison); ~ (2) poverty; escape from reality`
+
+The Python program in the package can turn the card into a table
+
+|:----------- | :------------------ |
+| der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen | the culprit escaped the police/(his pursuers)/(from prison) |
+| der Armut entkommen/entfliehen | ~ (2) poverty | 
+| der Realität entfliehen | escape from reality |
+
+We consider the above to be a pretty difficult card and therefore we make another note with other meanings of 'escape' (e.g., 'der Name entfällt mir` = `the name escapes me`)
 
 * Recommendation: very useful, but care should be taken not to 
 include too many expressions on a single card.  We do find it helpful
