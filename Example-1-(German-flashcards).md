@@ -373,7 +373,7 @@ German words that we may or do confuse with this word. This
   verbs that have 'ziehen' as a base and their English definitions.
 
 Recommendation: we find this useful (otherwise it's just information 
-that would end up bloating `de_notes`). However, we initially thought
+that would end up bloating DE_NOTES). However, we initially thought
 we would use this as stated above to contrast verbs with the same
 base. In reality, we use this more as a 'See related' field for words
 with a similar meaning (or rarely) that sound the same.
