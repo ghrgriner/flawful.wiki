@@ -1,8 +1,8 @@
 # Introduction
 
-This file describes the input and output for Example 1. We study
-words using decks derived in a similar manner to Example 1 and include
-below recommendations for field contents and points to consider.
+This file describes the input and output for Example 1. 
+We also with each field give recommendations on how to use
+them or whether they are worth the effort to include at all.
 
 All variable names in the input and output notes file are presented
 in upper-case on this page for readability, although they are in
@@ -24,11 +24,15 @@ unique among all notes in all decks a user has, so the example program
 the string ‘FLAWFUL_EX1_’ to the front to create the note ID in
 the output file.
 
+* Recommendation: yes, this should be used.
+
 ## EN1
 
 English word or words. If the verb takes an object, the object or
 prepositional complement, this is usually included in parentheses
 after the verb.
+
+* Recommendation: yes, this should be used.
 
 ## PART_OF_SPEECH
 
@@ -36,6 +40,16 @@ One-character code indicating the part of speech. For example, we
 use ‘N’ (noun), ‘V’, (verb), ‘E’ (expression), ‘O’
 (number), ‘P’ (pronoun), ‘A’ for everything else (adjectives,
 adverbs, prepositions, conjunctions, etc…).
+
+* Recommendation: yes, this should be used. The broad categorization
+of noun vs verb vs everything else is useful. For example, we use
+this to check whether all nouns have plurals in DE2 or all verbs
+have conjugated forms in DE2. It's also used on the front side of
+the flashcard to give an indication whether 'light (noun)', 'light (verb)'
+or 'light (adjective)' should be translated. However, further 
+disambiguation may be required 'light (not heavy)' vs 'light (not dark)'
+in EN1 or DE1_HINT, as appropriate. In any case, we find finer subdivisions are more ambiguous and less
+important.
 
 ## CAT
 
@@ -51,6 +65,13 @@ table and generate tags of the form ‘cat_[value]’ for each entry
 in this comma-delimited list, but we have not yet shared this code
 in the example or package.
 
+* Recommendation: we almost never use this and suggest not creating
+it by hand. Probably the most important use-case is to identify words
+here useful for the user's career. In that case, it would probably
+be useful to be able to, say, review such words before a job interview.
+But, if a user makes a flag to identify these words for their career,
+they should not feel obliged to categorize all the other words.
+
 ## DE_CAT
 
 Vocabulary category (German). This assigns records to categories
@@ -59,6 +80,8 @@ if any German verb in the DE1 field of the note takes a dative direct
 object. We validate this against a look-up table and generate tags
 of the form ‘cat_[value]’ for each entry in this comma-delimited
 list, but we have not yet shared this code in the example or package.
+
+* Recommendation: we almost never use this.
 
 ## ALLCH
 
@@ -71,6 +94,8 @@ multiple words and words can appear in multiple chapters, it becomes
 messy to link words to chapters using a single field. For this reason,
 we recommend assigning most chapters using reference lists.
 
+* Recommendation: not needed
+
 ## DECH
 
 Chapter field used by the example program. Although we note in the
@@ -78,7 +103,9 @@ discussion for ALLCH above the limitations of assigning the chapter
 in the input notes file, we do find it to be useful for words not in
 a reference list, or when we want to study a word earlier than the
 chapter assigned in the reference list. In the example input notes
-file, one note has value populated to illustrate the functionality.
+file, one note has a value populated to illustrate the functionality.
+
+* Recommendation: moderately useful
 
 ## DE1
 
@@ -175,6 +202,8 @@ Pronunciation notes. For selected words some pronunciation
   pattern or other pronunciation irregularities from the original
   language. Other pronunciation notes are included here if necessary.
 
+* Recommendation: we suggest including this, but only for problematic words.
+
 ## DE2
 
 Secondary German answer, comma or semi-colon delimited, as
@@ -252,9 +281,14 @@ field should be tokenized.
      durch, wieder, wider, hinter. There is also a check for this in
      `check_de2_problems`.
 
+* Recommendation: yes, include
+
 ## DE1_HINT
 
 A hint (if necessary) for DE1.
+
+* Recommendation: yes, include. We only use this on a small proportion
+of cards, say ~5%.
 
 ## DE_NOTES
 
@@ -270,6 +304,27 @@ and the first entry as the Answer. We also use ‘x≈y’ to indicate
 similar, but not identical, meaning, with the same possible future
 functionality.
 
+Additional information may follow ‘x=y’ in
+  parentheses, and we will likely also pass this through to the
+  flashcard answer.
+
+  Usage notes give other meanings that can be obtained from the
+  headword.  Numbers refer to the entry position in DE1. Sometimes or
+  often, the additional meaning takes different complements, in which
+  case these are provided in parentheses using the same format in DE1,
+  although the English complement may be omitted if the meaning can
+  be inferred without it.
+
+* Recommendation: this is useful when it contains information on
+the differences in meanings of the words in `de1`. Sometimes we
+also use this to give different meanings for each `de1` word.
+For this latter case, it is less useful because we don't
+consider this field as part of the answer we must know in order
+to consider the card 'right'. This 'x=y' syntax to indicate 
+equivalent or near-equivalent definitions is minimally useful.
+Probably, we would be better off generating the necessary definitions
+by just using a second input spreadsheet.
+
 ## DE3
 
 Tertiary German answer, semi-colon delimited. This contains usage
@@ -282,22 +337,23 @@ notes and expressions, variants,
   additional flashcards where the entry in DE3 is the prompt-side,
   and the entry from DE3_PROMPT is the answer-side.
 
-Additional information may follow ‘x=y’ in
-  parentheses, and we will likely also pass this through to the
-  flashcard answer.
-
-  Usage notes give other meanings that can be obtained from the
-  headword.  Numbers refer to the entry position in DE1. Sometimes or
-  often, the additional meaning takes different complements, in which
-  case these are provided in parentheses using the same format in DE1,
-  although the English complement may be omitted if the meaning can
-  be inferred without it.
+* Recommendation: very useful, but care should be taken not to 
+include too many expressions on a single card.  We do find it helpful
+to have expressions on the same card when showing the differences
+in meaning for different German words that mean the same English word.
+In other situations, we find it less important to keep multiple
+expressions on the same card and it is probably best to split them
+onto separate cards to minimize the information on a single card.
+For example, 4 or 5 different idioms that use the same German word
+probably don't need to be on the same card.
 
 ## DE3_PROMPT
 
 Prompts for the tokens in DE3. This should be a semi-colon delimited
 field that is the same length as DE3. In the example the prompts are
 written in English, but German prompts could also be used.
+
+* Recommendation: yes, this is needed since DE3 is needed.
 
 ## DE_CONF
 
@@ -316,6 +372,12 @@ German words that we may or do confuse with this word. This
   the input file and replace it with a string that has all the German
   verbs that have 'ziehen' as a base and their English definitions.
 
+Recommendation: we find this useful (otherwise it's just information 
+that would end up bloating `de_notes`). However, we initially thought
+we would use this as stated above to contrast verbs with the same
+base. In reality, we use this more as a 'See related' field for words
+with a similar meaning (or rarely) that sound the same.
+
 ## AT1
 
 Words specific to Austria, comma-delimited. We put information that
@@ -326,10 +388,16 @@ Words specific to Austria, comma-delimited. We put information that
   answer from DE1, AT1, and SD1 (e.g., ‘2/3 + A:1’) indicates two
   required words in DE1, one optional word in DE1, and one word in AT1.
 
+Recommendation: we use this minimally, but we do find it useful to
+have in the prompt when an Austrian or Swiss word is meant to be
+produced.
+
 ## SD1
 
 Words specific to Switzerland, comma-delimited. Like AT1, but words
 specific to Switzerland. See AT1 for details.
+
+Recommendation: same as AT1
 
 ## DIB_SENTENCES
 
@@ -343,6 +411,10 @@ have example sentences from reference lists, we recommend they store
 example sentences in the reference lists and do not put them in their
 input notes file. See the DE_SENTENCES field in the example program
 for an example that uses sentences from reference lists.
+
+Recommendation: we include this because we used our deck to study
+'Deutsch im Blick', but it wouldn't be of use to somebody else, 
+other than providing audio examples.
 
 ## DE_XREF
 
@@ -382,6 +454,8 @@ be populated with the headword from the
   want to put a reflexive verb in this field without making sure any
   non-reflexive definitions are also contained in the spreadsheet.
 
+* Recommendation: yes, we use this
+
 ## DE_XREF_IGNORE_CH
 
 German cross-references without chapter assignment, semi-colon
@@ -398,12 +472,16 @@ for the earlier chapter. However, the second lookup key might not
 match the audio files either. In this field, we can put a headword
 for linking to the audio files without assigning the chapter.
 
+* Recommendation: we don't use this
+
 ## COMMENTS
 
 Comments. This field is in the input notes file and is meant to
 explain the point(s)-of-emphasis for the included notes for package
 users working through the example. It is not a field we would include
 when studying.
+
+* Recommendation: we would not use this when studying.
 
 # Example 1 Output File Structure
 
