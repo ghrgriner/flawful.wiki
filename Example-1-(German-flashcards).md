@@ -120,17 +120,16 @@ used in all three countries, will be followed in this field by '(D)',
 this indication is likely incomplete and is often only populated when
 AT1 or SD1 is populated.
 
-We mark with ‘°’ answers that we consider optional. For example,
+We [flag](Flagging-Synonyms) answers that we consider optional. For example,
 sometimes a card has many translations of the same English word, and
 as a result the flashcard has more information than it is practical to
-remember. As noted in the comments for DE3, we may in the future add
-code that automatically generates flashcards with the German word as
-the answer and the English word as prompt. (We prefer at lower levels
-flashcards with English as the prompt and German as the answer.) There
-is also example code in the package to automatically create a prompt
-for use on the front of a flashcard showing the number of required
-answers (=tokens not marked with °) and number of total answers, e.g.,
-(‘2/3’).
+remember. As mentioned at the page linked above, we provide code to
+automatically generate flashcards for the flagged words, since the
+intention is that the user should not make themselves produce the word
+when saying the card answer. There is also example code in the package
+to automatically create a prompt for use on the front of a flashcard
+showing the number of required (not flagged) answers and number of total
+answers, e.g., (‘2/3’).
 
 * **Nouns**: We include the definite article, unless the noun isn’t
 usually used with a definite article (e.g., many country names). If
