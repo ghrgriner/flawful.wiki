@@ -23,9 +23,10 @@ We still want to ensure we have receptive knowledge of a flagged word, so
 the [code for Example 1](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/example1.py)
 calls a function in [de1_flagged.py](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/de1_flagged.py)
 that makes notes (that will be turned into flashcards)
-where the flagged tokens from `de1` are the front side of the card.
+where tokens that only appear as flagged in `de1` are the front sides
+of the cards.
 
-The back side of the card is obtained by parsing `de_notes` 
+The back side of each card is obtained by parsing `de_notes` 
 to look for tokens that are formatted in a certain way or by defaulting to
 `en1`. This last part is perhaps unnecessarily complex and there doesn't
 seem to be a good way to automatically extract hints or expressions for the
