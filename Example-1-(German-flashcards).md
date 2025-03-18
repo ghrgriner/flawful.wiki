@@ -499,13 +499,14 @@ follows:
 * **Table with English Prompt**:  The front of the cards can be DE_TABLE_PROMPT,
 followed by DE3_PROMPT (only if DE3_OMITTED is populated). The back of the cards
 can be DE_TABLE_ANSWER, followed by DE3_PROMPT and DE3_COLOR (again,
-only if DE3_OMITTED is populated). The back then concludes with the fields
-DE_PRONUN to DE_NO_AUDIO listed in the previous bullet.
+only if DE3_OMITTED is populated). The back can then conclude with the fields
+DE_PRONUN, DE_NOTES, DE_SENTENCES, DIB_SENTENCES,
+DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR, DE_CONF, DE_AUDIO, and DE_NO_AUDIO.
 
 * **Table with German Prompt**:  The front of the cards can be DE_REV_TABLE_PROMPT,
 followed by DE3 (only if DE3_REV_OMITTED is populated). The back of the cards
 can be DE_REV_TABLE, followed by DE3_COLOR and DE3_PROMPT (again,
-only if DE3_REV_OMITTED is populated). The back then concludes with the fields
+only if DE3_REV_OMITTED is populated). The back can then conclude with the fields
 DE_PRONUN to DE_NO_AUDIO listed in the previous bullet.
 
 Users that don't like the appearance of the HTML table can modify it or
@@ -515,8 +516,8 @@ first bullet above would be:
 * **Text with English Prompt**: The front has the EN1,
 PART_OF_SPEECH, DE_TARGET_NUMBER, DE1_HINT, and DE3_PROMPT fields.
 The back of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
-DE2, DE3_COLOR, DE_PRONUN, DE_NOTES, DE_SENTENCES, DIB_SENTENCES,
-DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR, DE_CONF, DE_AUDIO, and DE_NO_AUDIO.
+DE2, and DE3_COLOR. The back can then conclude with the fields
+DE_PRONUN to DE_NO_AUDIO listed in the first bullet.
 
 Similarly, a **Text with German Prompt** card can be made if desired.
 
