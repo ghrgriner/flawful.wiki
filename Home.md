@@ -1,6 +1,10 @@
 Welcome to the flawful wiki!
 
-The wiki currently contains the following pages:
+The recommended reading order of the pages is as follows:
+
+* [Background and Definitions](Background-and-Definitions)
+
+* [Flagging synonyms](Flagging-Synonyms): describes the rationale for marking tokens (usually synonyms) with some special character (e.g., '°' or '†') and the package functionality for processed such flagged tokens.
 
 * [Example 1 (German flashcards)](Example-1-(German-flashcards)): a description of the fields in the input notes file for Example 1 distributed with the package. This also contains recommendations for the contents of the listed fields.
 
@@ -9,3 +13,5 @@ The wiki currently contains the following pages:
 * [German flashcard recommendations](German-flashcard-recommendations): additional recommendations for the flashcard field that contains expressions and additional definitions for the words in the primary answer (i.e., the DE3 field in Example 1). 
 
 * [Other language recommendations](Other-language-recommendations): recommendations for applying the proposals in Example 1 to languages other than German
+
+* [Limitations](Limitations)
