@@ -15,8 +15,9 @@
   However, there's no real intergration for cloze-type questions.
 
 - Time spent wrangling flashcards is time not spent learning the language, although
-  some of the tasks involved in making a flashcard. (For example, checking high-frequency objects
-  of a verb in a corpus, noticing objects that are unexpected and looking up those objects
+  some of the tasks involved in making a flashcard oneself is likely beneficial.
+  (For example, checking high-frequency objects
+  of a verb in a corpus, noticing those objects that are unexpected and looking up those objects
   probably help vocabulary retention in ways a pre-made flashcard does not, but it still
   might be true that more words are retained using the pre-made cards because more time can
   be spend studying. 
