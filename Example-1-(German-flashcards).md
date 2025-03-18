@@ -345,6 +345,7 @@ notes and expressions, variants,
 
 The Python program in the package can turn the card into a table
 
+|             |                     | 
 |:----------- | :------------------ |
 | der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen | the culprit escaped the police/(his pursuers)/(from prison) |
 | der Armut entkommen/entfliehen | ~ (2) poverty | 
