@@ -10,7 +10,11 @@ The point is that are sometimes (or often) multiple German words with the
 same meaning, so there may be more than one entry in
 `de1`. This makes the card more difficult.
 Furthermore, we do not think it is particularly useful to make ourselves
-remember all possible synonyms for a given English word. Instead, if there
+remember all possible German synonyms for a given English word. It would
+be a challenging task to come up with all possible *English* synonyms for
+a given English word!
+
+Instead, if there
 are a lot of synonyms, we mark the less common words with a character that
 we call a flag (e.g., '°' or '†'). When a word is flagged, we allow the
 card to be considered 'right' even we can't produce the flagged word(s).
@@ -27,5 +31,5 @@ to look for tokens that are formatted in a certain way or by defaulting to
 seem to be a good way to automatically extract hints or expressions for the
 cards for these flagged words. Therefore, users may want to consider simply
 keeping the raw data for the flashcards for the flagged words in a separate
-input file and processing that file similarly to the main file
+flat input file and processing that file similarly to the main file
 processed in [example1.py](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/example1.py).
