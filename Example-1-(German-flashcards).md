@@ -327,31 +327,34 @@ by just using a second input spreadsheet.
 
 ## DE3
 
-Tertiary German answer, semi-colon delimited. This contains usage
-notes and expressions, variants,
-  etc... of the headwords. Parsing of tokens is only done (1) to
-  match tokens to reference lists or audio files, or (2) [future
-  implementation] to check the number of tokens matches the number of
-  tokens in DE3_PROMPT, if any entry in DE3 or DE3_PROMPT is marked with
-  a '°'. The rationale for (2) is that we may automatically generate
-  additional flashcards where the entry in DE3 is the prompt-side,
-  and the entry from DE3_PROMPT is the answer-side. For brevity, 
-  we use '~' to indicate where the headword goes in the expression
-  (as long as it is not ambiguous).
+Tertiary German answer, semi-colon delimited. This contains phrases
+or expressions containing the headword(s), compound words containing
+the headwords, variants (e.g., perhaps the noun form if the headword
+is a verb or adjective), etc...
+  For brevity, 
+  we use `~` to indicate where the headword goes in the expression
+  (as long as it is not ambiguous). Parsing of tokens is only done (1) to
+  match tokens to reference lists or audio files, (2) to check that
+  DE3 and DE3_PROMPT have the same number of tokens (if they don't,
+  we will not put them in the table format below), (3) check that
+  if either the prompt or answer is flagged, the other is as well,
+  (4) check that flagged tokens don't contain `~`, so that we can
+  automatically generate a card for each flagged token, if desired.
 
 - Example:
   - DE3 contains `der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen; der Armut entkommen/entfliehen; der Realität entfliehen`
   - DE3_PROMPT contains `the culprit escaped the police/(his pursuers)/(from prison); ~ (2) poverty; escape from reality`
 
-The Python program in the package can turn the card into a table
-
+The Python program in the package can turn the card into a table:
 |             |                     | 
 |:----------- | :------------------ |
-| der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen | the culprit escaped the police/(his pursuers)/(from prison) |
-| der Armut entkommen/entfliehen | ~ (2) poverty | 
-| der Realität entfliehen | escape from reality |
+| escape V 2  | entkommen [jdm/etw], entfliehen (aus etw / vor etw), auskommen [jdm]° |
+|             | sg: entkommt, entkam, ist entkommen; sg: entfliehen, entfloh, ist entflohen; sg |
+| the culprit escaped the police/(his pursuers)/(from prison) | der Täter ist (der Polizei)/(seinen Verfolgern)/(aus Gefängnis) entkommen |
+| ~ (2) poverty | der Armut entkommen/entfliehen |  
+| escape from reality | der Realität entfliehen | 
 
-We consider the above to be a pretty difficult card and therefore we make another note with other meanings of 'escape' (e.g., 'der Name entfällt mir` = `the name escapes me`)
+We consider the above to be a pretty difficult card and therefore we make another note with other meanings of 'escape' (e.g., 'der Name entfällt mir' = 'the name escapes me')
 
 * Recommendation: very useful, but care should be taken not to 
 include too many expressions on a single card.  We do find it helpful
@@ -360,14 +363,20 @@ in meaning for different German words that mean the same English word.
 In other situations, we find it less important to keep multiple
 expressions on the same card and it is probably best to split them
 onto separate cards to minimize the information on a single card.
-For example, 4 or 5 unrelated idioms that use the same German word
-probably don't need to be on the same card.
+For example, 4 or 5 unrelated expressions that use the same German word
+should probably not be on the same card. For example, consider the
+expressions 'sich zur Wehr setzen', 'etw in Brand setzen (o. stecken)', 'sich an die Spitze setzen', 'sich zum Ziel setzen, ZUS'
+meaning 'defend oneself', 'set sth on fire', 'put oneself at the head', 'set oneself the goal to do sth'.
+These should probably be on separate cards since there is no real relationship
+between the expressions, other than the fact all use 'setzen'.
 
 ## DE3_PROMPT
 
 Prompts for the tokens in DE3. This should be a semi-colon delimited
 field that is the same length as DE3. In the example the prompts are
 written in English, but German prompts could also be used.
+We also might put '(2)' in the prompt to indicate two answers with
+the same meaning should be  generated. 
 
 * Recommendation: yes, this is needed since DE3 is needed.
 
