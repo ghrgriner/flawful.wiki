@@ -33,3 +33,39 @@ cards for these flagged words. Therefore, users may want to consider simply
 keeping the raw data for the flashcards for the flagged words in a separate
 flat input file and processing that file similarly to the main file
 processed in [example1.py](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/example1.py).
+
+# Graying-Out Flagged Rows in Prompt / Answer Table
+
+The example program can be modified to gray-out flagged rows of
+the generated HTML table.
+In [example1.py](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/example1.py),
+define `tr_class` and pass a class attribute for each row in the `tokenized_tr_class` parameter when calling
+`make_prompt_and_answer_table`.
+
+```
+def tr_class(prompt_str, flags, sep=';'):
+    ret_list = []
+    flag_set = set(flags)
+    for item in prompt_str.split(sep):
+        ret_list.append('flag' if not flag_set.isdisjoint(item) else '')
+    return sep.join(ret_list)
+
+...
+
+make_rv = [
+    flawful.make_prompt_and_answer_table(
+        prompts=[r[0],''], answers=[r[1],r[2]],
+        tokenized_prompts=r[3], tokenized_answers=r[4],
+        tokenized_tr_class=tr_class(r[4], flags),
+        drop_empty_rows=True)
+    for r in df[['de1_prompt','de1_at1_sd1_color','de2','de3_prompt',
+                 'de3_color']].values
+          ]
+```
+
+Then, update the CSS styling in the note template for Anki:
+```
+.flag {
+  background-color: lightgray;
+}
+```
