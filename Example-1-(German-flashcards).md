@@ -344,7 +344,7 @@ in meaning for different German words that mean the same English word.
 In other situations, we find it less important to keep multiple
 expressions on the same card and it is probably best to split them
 onto separate cards to minimize the information on a single card.
-For example, 4 or 5 different idioms that use the same German word
+For example, 4 or 5 unrelated idioms that use the same German word
 probably don't need to be on the same card.
 
 ## DE3_PROMPT
@@ -412,9 +412,9 @@ example sentences in the reference lists and do not put them in their
 input notes file. See the DE_SENTENCES field in the example program
 for an example that uses sentences from reference lists.
 
-Recommendation: we include this because we used our deck to study
-'Deutsch im Blick', but it wouldn't be of use to somebody else, 
-other than providing audio examples.
+Recommendation: This is not needed in general. We include this because
+we used our deck to study 'Deutsch im Blick', but it wouldn't be of
+use to somebody else,  other than providing audio examples.
 
 ## DE_XREF
 
