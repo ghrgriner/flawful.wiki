@@ -444,6 +444,19 @@ is empty.
 omitted from DE_TABLE_PROMPT and DE_TABLE_ANSWER because the number
 of tokens in DE3 and DE3_PROMPT did not match.
 
+* **DE_REV_TABLE**: Like DE_TABLE_ANSWER, but the German words are
+in the first column and the English words are in the second.
+
+* **DE_REV_TABLE_PROMPT**: Like DE_REV_TABLE, but the second column
+is empty.
+
+* **DE3_REV_OMITTED**: 'Y' if DE3 or DE3_PROMPT contained data but were
+omitted from DE_TABLE_PROMPT and DE_TABLE_ANSWER because the number
+of tokens in DE3 and DE3_PROMPT did not match. In other words, it is
+identical to **DE3_OMITTED** but we have created a separate variable
+so that each table has its own indicator in case we want to let the
+logic for the forward and reverse tables diverge in the future.
+
 * **DE_XREF_COLOR**: Tokens in DE_XREF updated with tags, as described
 above for DE1, AT1, and SD1.
 
