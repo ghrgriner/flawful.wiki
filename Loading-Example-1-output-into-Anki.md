@@ -33,7 +33,7 @@ fields in the order they appear in the output file. The ‘tags’
 field can be omitted.
 
 5. Close the ‘Fields’ window and select ‘Cards’. Rename the card
-to 'One_Line_Per_Field'
+type to 'TextEN'
 
 6. Select ‘Front Template’ and add the following text:
 
@@ -172,7 +172,7 @@ cards, which presents the prompts and answers in a table.
 
 15. Select 'Tools' > 'Manage Note Types' > 'Cards'. Next to the
 'Card Type' drop-down, select 'Options' and 'Add New Card Type'.
-Name the new card type 'Uses_Table'.
+Name the new card type 'TableEN'.
 
 16. Select ‘Front Template’ and add the following text:
 ```
