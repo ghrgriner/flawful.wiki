@@ -77,3 +77,29 @@ This input file has fields that support adding hints and a table of expressions.
 
 The four card types described above are implemented using two note types. The first note
 type is used for Card Types 1 and 2, and the second is used for Card Types 3 and 4.
+
+# Order Words are Studied and Integration with Textbooks or Other Study Plans
+
+Retention of words will be higher if the user does drills that requires them to
+produce the words. Furthermore, language is more than just vocabulary. We therefore
+strongly suggest users follow a textbook or some other organized study plan. Ideally,
+this study plan would have a vocabulary list already made that can then be fed into
+the provided program. The chapters from the study plan can be used to define the order
+the words are studied, either by sorting the output notes file by chapter, or by
+assigning a tag for every chapter and filtering by tag when studying. Users can override
+this automatically calculated chapter, if desired.
+
+# Images
+
+We have seen it suggested that users should have an image on the card instead
+of English, so that the user does not over-rely on always translating to English. This
+seems like a reasonable suggestion for words where a picture is closely associated with
+the word. For more complex phrases or words not easily represented by a picture,
+we are less certain of the benefit. In any case, we do not use images on our cards, but
+the program could be extended relatively easily to support them.
+
+# Pre-Made Decks
+To be completed ...
+
+# AI-Made Decks
+To be completed ...
