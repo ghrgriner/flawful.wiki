@@ -8,6 +8,20 @@ All variable names in the input and output notes file are presented
 in upper-case on this page for readability, although they are in
 lower-case in the example program and input and output text files.
 
+Readers might think this is unnecessarily complicated. We originally
+created cards using fields for just an English prompt, part of speech,
+a primary German answer (e.g., the noun and article), a secondary German
+answer (e.g., the  plural form of the noun), and a field containing
+everything else (expressions using the German word, definition(s), etc...).
+Prompts for the expressions in the 'everything else' were included with the
+English word.
+
+We then realized the cards would be easier to manage and more effective
+if the 'everything else' was better organized.
+
+Furthermore, we mention some fields below even when we don't find them 
+useful (for the purpose of conveying this recommendation to the reader).
+
 Example 1 is distributed with the package. The input data is available
 at
 [src/flawful/data/example1/input_notes.txt](../blob/main/src/flawful/data/example1/input_notes.txt) and the program is
@@ -67,10 +81,10 @@ in the example or package.
 
 * Recommendation: we almost never use this and suggest not creating
 it by hand. Probably the most important use-case is to identify words
-here useful for the user's career. In that case, it would probably
-be useful to be able to, say, review such words before a job interview.
-But, if a user completes this field to identify relevant words for
-their career, they should not feel obliged to categorize all the other words.
+here useful for the user's career. It might then be useful to review
+such words before a job interview. But, if a user completes this field
+to identify relevant words for their career, they should not feel obliged
+to categorize all the other words.
 
 ## DE_CAT
 
