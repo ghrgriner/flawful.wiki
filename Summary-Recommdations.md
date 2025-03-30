@@ -52,7 +52,7 @@ for the answer. We might try to do so anyway, but if we fail, we don't count
 the card wrong. Second, the example code will automatically generate notes for
 a third type of flashcard for these flagged word as follows:
 
-* **Card Type 3**: These cards have the German word on the front. The back
+* **Card Type 3a**: These cards have the German word on the front. The back
 will be a German or English word, and perhaps additional information. However,
 they will not have a hint or a table of expressions. 
 
@@ -72,17 +72,19 @@ supported.
 
 ## Cards From Additional Input File
 
-To resolve the limitations of **Card Type 3**, we create an additional input file that
+To resolve the limitations of **Card Type 3a**, we create an additional input file that
 will be used to generated a fourth card type. The expectation is that a German word will
 be on the front, or perhaps a German cloze phrase. This input file has fields that support
 adding hints and a table of expressions.
 
-* **Card Type 4**:  one note for every row in this additional input file.
+* **Card Type 3b**:  one note for every row in this additional input file. We call this
+'Card Type 3b' instead of 'Card Type 4' because we implement Card Types 3a and 3b using
+a single Anki Card Type.
 
 # Note Types
 
 The four card types described above are implemented using two note types. The first note
-type is used for Card Types 1 and 2, and the second is used for Card Types 3 and 4.
+type is used for Card Types 1 and 2, and the second is used for Card Types 3a and 3b.
 
 # Order Words are Studied and Integration with Textbooks or Other Study Plans
 
