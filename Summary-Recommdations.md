@@ -43,12 +43,12 @@ If there was a one-to-one relationship between German and English word(s) and
 phrase(s), these cards would be sufficient. However, there are sometimes cases
 where there are many German synonyms for the same English word. We want to be
 able to recognize these synonyms, but in many situations we do not care about
-being able to produce them all. Therefore, we mark these synonyms with a
+being able to produce them all. Therefore, we [flag](Flagging-Synonyms) these synonyms with a
 special character (e.g., '°' or '†'). The purpose for this is twofold. First,
 when we study the card, we know we are not required to produce these words
 for the answer. We might try to do so anyway, but if we fail, we don't count
-the card wrong. Second, the example code will generate notes for a third type of
-flashcard for these flagged words.
+the card wrong. Second, the example code will automatically generate notes for
+a third type of flashcard for these flagged word as follows:
 
 * **Card Type 3**: These cards have the German word on the front. The back
 will be a German or English word, and perhaps additional information. However,
