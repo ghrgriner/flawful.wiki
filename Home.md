@@ -8,7 +8,7 @@ The recommended reading order of the pages is as follows:
 
 * [Flagging synonyms](Flagging-Synonyms): a description of the rationale for marking tokens (usually synonyms) with some special character (e.g., '°' or '†') and the package functionality for processing such flagged tokens.
 
-* [Example 1 (German flashcards)](Example-1-(German-flashcards)): a description of the fields in the primary input notes file for Example 1 distributed with the package. This also contains recommendations for the contents of the listed fields.
+* [Example 1 (German flashcards primary input)](Example-1-(German-flashcards-primary-input)): a description of the fields in the primary input notes file for Example 1 distributed with the package. This also contains recommendations for the contents of the listed fields.
 
 * [Loading Example 1 output into Anki](Loading-Example-1-output-into-Anki): step-by-step instructions for creating an Anki deck for testing using the Example 1 output. 
 
