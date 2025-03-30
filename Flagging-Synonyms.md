@@ -17,7 +17,9 @@ a given English word!
 Instead, if there
 are a lot of synonyms, we mark the less common words with a character that
 we call a flag (e.g., '°' or '†'). When a word is flagged, we allow the
-card to be considered 'right' even we can't produce the flagged word(s).
+card to be considered 'right' even we can't produce the flagged word(s). We
+use '†' to indicate that the word or phrase is included unflagged elsewhere
+in our database, and we use '°' otherwise.
 
 We still want to ensure we have receptive knowledge of a flagged word, so
 the [code for Example 1](https://github.com/ghrgriner/flawful/blob/main/src/flawful/examples/example1.py)
