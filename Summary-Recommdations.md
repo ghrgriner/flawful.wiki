@@ -27,13 +27,13 @@ German words, as then a prompt for each such context can be provided.
 
 For a given note (input row), we do not in general study both cards. Instead,
 we assign each note a chapter that represents the order we are studying the
-words. For the notes below some chapter cut-off that we define or where we
-must produce multiple primary German answers, we study the cards with English
+words. For the notes below some chapter cut-off or for notes that have multiple
+primary German answers, we study the cards with English
 on front, and above the cut-off, we study the cards with German on front. In
 the example code, we use Chapter 5 as a cut-off, but in practice, we use a
 cut-off a little above the CEFR B1 level.
 
-Learners should not feel pressure to be able to produce every word actively.
+As an aside, learners should not feel pressure to be able to produce every word actively.
 For example, the instructions for the Goethe Institute DTZ test note that
 test-takers should have a good passive command of the vocabulary in the list
 they provide. They do not state what proportion of words a test-taker must
@@ -62,10 +62,11 @@ placed on the backside of the card. We also allow the shorthand '4: definition a
 for the cases where we don't think any of the other German words in the primary answer field
 would be a suitable definition for word 4.
 
-The advantage of this approach is it is reusing information that is already on
-**Card Type 1**. The disadvantages are that (1) we must be careful to update the definition
-field when we add or remove words from the primary answer, (2) giving hints and providing
-the table of expressions would be complicated and it is therefore not done.
+The advantage of this approach is it is reusing information that is already on the notes 
+for **Card Types 1 and 2**. The disadvantages are that (1) we must be careful to update the
+definition field when we add or remove words from the primary answer, (2) giving hints and
+providing a table of expressions in this format would be complicated and is therefore not
+supported.
 
 This brings us to the last card type. This card type is created from a second input file.
 The expectation is that a German word will be on the front, or perhaps a German cloze phrase.
