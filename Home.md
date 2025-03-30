@@ -4,7 +4,7 @@ The recommended reading order of the pages is as follows:
 
 * [Background and Definitions](Background-and-Definitions)
 
-* [Summary Recommendations](Summary-Recommendations): a non-technical summary of how we set up flashcards to learn a foreign language.
+* [Summary recommendations](Summary-Recommendations): a non-technical summary of how we set up flashcards to learn a foreign language.
 
 * [Flagging synonyms](Flagging-Synonyms): a description of the rationale for marking tokens (usually synonyms) with some special character (e.g., '°' or '†') and the package functionality for processed such flagged tokens.
 
