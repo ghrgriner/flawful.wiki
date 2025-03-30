@@ -675,15 +675,27 @@ of DE3D_[N] or DE3E_[N] should be populated.
 
 # Example 1 Output File Structure For Card Types 3a and 3b
 
+Records for Card Type 3a are generated if a token in DE1 in the input
+file was flagged, and if the headword for this token does not appear without
+a flag in DE1 as well. The data sets for Card Type 3a and 3b are 
+merged by headword before outputting, so that if a Card Type 3b is generated
+for a given headword, the information from Type 3b is what will be
+presented in Anki. However, the Type 3a information is also exported on
+the note for reference.
+
 For Card Type 3a, the following output fields are used (although they
 might be blank): NOTE_ID, EN1, PART_OF_SPEECH, DE_DEFS, DEF_TYPE,
 DE1, DE2, DE_PRONUN, DE_AUDIO, DE1_COLOR, CHAPTER, NO_TABLE, Tags.
-The NO_TABLE field is always 'Y' for this card type.
+The NO_TABLE field is always 'Y' for this card type. The NOTE_ID is 'HW_'
+added to the front of the extracted headword.
 
 For Card Type 3b, the following output files are used (again, they
-might be blank): DE_AUDIO, CHAPTER, DE_TABLE_ANSWER, DE_TABLE_PROMPT,
+might be blank): NOTE_ID, DE_AUDIO, CHAPTER, DE_TABLE_ANSWER, DE_TABLE_PROMPT,
 HAS_TABLE, PRONUN, NOTES. The HAS_TABLE field is always 'has_table'
-for this card type.
+for this card type and NO_TABLE is always ''. The NOTE_ID is 'AD_' 
+added to the front of the ID input field. The other fields from
+Card Type 3a will also be populated if the headword met the criteria
+for generating Card Type 3a.
 
 # Flashcards
 
