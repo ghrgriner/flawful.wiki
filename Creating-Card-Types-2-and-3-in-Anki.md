@@ -66,7 +66,7 @@ and then add the templates and styling given below.
 <hr id=answer>
 {{part_of_speech}}<br>
 {{en1}}<br>
-{{de_notes}}<br>
+{{de_defs}}<br>
 <br>
 {{de_audio}}
 
