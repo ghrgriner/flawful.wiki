@@ -2,7 +2,7 @@ Welcome to the flawful wiki!
 
 The recommended reading order of the pages is as follows:
 
-* [Background and Definitions](Background-and-Definitions)
+* [Background and definitions](Background-and-Definitions)
 
 * [Summary recommendations](Summary-Recommendations): a non-technical summary of how we set up flashcards to learn a foreign language.
 
