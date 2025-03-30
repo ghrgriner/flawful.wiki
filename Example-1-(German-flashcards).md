@@ -1,7 +1,7 @@
 # Introduction
 
 This file describes the input and output for Example 1. 
-We also with each field give recommendations on how to use
+We also give with each field recommendations on how to use
 them or whether they are worth the effort to include at all.
 
 All variable names in the input and output notes file are presented
@@ -329,8 +329,8 @@ Additional information may follow ‘x=y’ in
   be inferred without it.
 
 * Recommendation: this is useful when it contains information on
-the differences in meanings of the words in `de1`. Sometimes we
-also use this to give different meanings for each `de1` word.
+the differences in meanings of the words in DE1. Sometimes we
+also use this to give different meanings for each DE1 word.
 For this latter case, it is less useful because we don't
 consider this field as part of the answer we must know in order
 to consider the card 'right'. This 'x=y' syntax to indicate 
@@ -608,7 +608,70 @@ the word appears in, and ‘In[list_id]’ for the reference lists
 the words appear in.
 
 # Example 1 Additional Input File Structure
-To be completed ...
+
+## ID
+A unique number or string for each input row.
+
+## DE1
+This is analagous to DE1 on the main file, except this should be a
+single word or phrase and not a token-delimited list
+
+## DE_XREF 
+
+If populated, will generate the headword for merging to
+the flagged records in the primary input file.
+Otherwise, DE1 will be used. The purpose of merging is that flagged
+records in the primary input file will not have a **Card Type 3** created
+when the headword exists in this additional input file.
+
+## DE2
+This has a similar meaning as DE2 on the primary input file.
+
+## DE_ANSWER
+The meaning of DE1 in German (optional). This
+can be a semi colon delimited list. The number of items in
+the list is only relevant when creating the prompt, so the
+user knows how many meanings they are expected to produce.
+
+## EN_ANSWER
+The meaning(s) of DE1 in English (optional). At least one of
+DE_ANSWER or EN_ANSWER should be populated.
+
+## NOTES
+This has the same purpose as DE_NOTES in the primary input
+file, except unlike the primary input file, this field will
+never be parsed for synonyms.
+
+## PRONUN
+This has the same meaning as DE_PRONUN in the primary input file.
+
+## DE1_HINT
+This has the same meaning as in the primary input file.
+
+## PART_OF_SPEECH
+This has the same meaning as in the primary input file.
+
+## CHAPLIST
+This has the same meaning as in the main file.
+
+## DE3P_[N], DE3D_[N], and DE3E_[N] (or DE3 and DE3_PROMPTS)
+
+These are fields used to generate additional rows of prompts and answers in
+the table on the front and back of the card. DE3 and DE3_PROMPTS can be
+provided with the same meaning as in the primary input file.
+
+However, we recommend users provide the each token for DE3 and DE3_PROMPT
+in a a separate field as follows:
+- DE3P_[N] : The Nth token for DE3_PROMPTS
+- DE3D_[N] : The Nth token for DE3 (in German)
+- DE3E_[N] : The Nth token for DE3 (in English)
+
+The example code provided shows how to create DE3 and DE3_PROMPT internally.
+It combines DE3D_[N] and DE3_E[N] when making DE3 and adds a hint to the
+front of the value of DE3P_[N] when making DE3_PROMPT so the user knows if
+an answer in German or English is expected. Tokens are only added to
+DE3 and DE3_PROMPT if DE3P_[N] is populated. In such a case, at least one
+of DE3D_[N] or DE3E_[N] should be populated.
 
 # Example 1 Output File Structure For Card Types 3 and 4
 To be completed ...
