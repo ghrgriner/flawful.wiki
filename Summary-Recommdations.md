@@ -9,10 +9,10 @@ is learning German.
 # Types of Cards Created
 
 We have a flat input file that maps English word(s) or phrase(s)
-to German word(s) or phrase(s). For the same of simplicity, we will only
+to German word(s) or phrase(s). We will only
 mention words in the remainder of this document, but these comments also apply
-to phrases. The file has other fields that are described here (TBD: add link).
-From this file, we first generate two types of cards:
+to phrases. The file has other fields that are described [here](Example-1-(German-flashcards)).
+From this input file, we first generate two types of cards:
 
 * **Card Type 1**: Cards where the prompt is in English and the answer is in German, and
 
@@ -29,7 +29,7 @@ For a given note (input row), we do not in general study both cards. Instead,
 we assign each note a chapter that represents the order we are studying the
 words. For the notes below some chapter cut-off or for notes that have multiple
 primary German answers, we study the cards with English
-on front, and above the cut-off, we study the cards with German on front. In
+on front, and above the cut-off we study the cards with German on front. In
 the example code, we use Chapter 5 as a cut-off, but in practice, we use a
 cut-off a little above the CEFR B1 level.
 
