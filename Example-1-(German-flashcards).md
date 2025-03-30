@@ -620,7 +620,7 @@ single word or phrase and not a token-delimited list
 If populated, will generate the headword for merging to
 the flagged records in the primary input file.
 Otherwise, DE1 will be used. The purpose of the merge
-is described (below)[#example-1-output-file-structure-for-card-types-3a-and-3b].
+is described [below](#example-1-output-file-structure-for-card-types-3a-and-3b).
 
 * **DE2**:
 This has a similar meaning as DE2 on the primary input file.
