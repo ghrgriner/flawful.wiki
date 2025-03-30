@@ -27,7 +27,7 @@ at
 [src/flawful/data/example1/input_notes.txt](../blob/main/src/flawful/data/example1/input_notes.txt) and the program is
 available at [src/flawful/examples/example1.py](../blob/main/src/flawful/examples/example1.py).
 
-# Example 1 Input File Structure
+# Example 1 Primary Input File Structure
 
 ## INPUT_NOTE_ID
 
@@ -521,7 +521,7 @@ when studying.
 
 * Recommendation: we would not use this when studying.
 
-# Example 1 Output File Structure
+# Example 1 Output File Structure For Card Types 1 and 2
 
 The following fields are new in the output or modified from the
 input. Other fields in the example are passed through unmodified to
@@ -607,19 +607,24 @@ for a given word in a single HTML string as an unordered list or lists.
 the word appears in, and ‘In[list_id]’ for the reference lists
 the words appear in.
 
+# Example 1 Additional Input File Structure
+To be completed ...
+
+# Example 1 Output File Structure For Card Types 3 and 4
+To be completed ...
+
 # Flashcards
 
-Using the output notes file, flashcards can then be created as
-follows:
+Using the output notes file, flashcards can then be created as follows:
 
-* **Table with English Prompt**:  The front of the cards can be DE_TABLE_PROMPT,
+* **Card Type 1 (Table with English Prompt)**:  The front of the cards can be DE_TABLE_PROMPT,
 followed by DE3_PROMPT (only if DE3_OMITTED is populated). The back of the cards
 can be DE_TABLE_ANSWER, followed by DE3_PROMPT and DE3_COLOR (again,
 only if DE3_OMITTED is populated). The back can then conclude with the fields
-DE_PRONUN, DE_NOTES, DE_SENTENCES, DIB_SENTENCES,
-DE_XREF_COLOR, DE_XREF_IGNORE_CH_COLOR, DE_CONF, DE_AUDIO, and DE_NO_AUDIO.
+DE_PRONUN, DE_NOTES, DE_SENTENCES, DIB_SENTENCES, DE_XREF_COLOR,
+DE_XREF_IGNORE_CH_COLOR, DE_CONF, DE_AUDIO, and DE_NO_AUDIO.
 
-* **Table with German Prompt**:  The front of the cards can be DE_REV_TABLE_PROMPT,
+* **Card Type 2 (Table with German Prompt)**:  The front of the cards can be DE_REV_TABLE_PROMPT,
 followed by DE3 (only if DE3_REV_OMITTED is populated). The back of the cards
 can be DE_REV_TABLE, followed by DE3_COLOR and DE3_PROMPT (again,
 only if DE3_REV_OMITTED is populated). The back can then conclude with the fields
@@ -629,13 +634,13 @@ Users that don't like the appearance of the HTML table can modify it or
 simply present the fields as text. For example, the text equivalent of the
 first bullet above would be:
 
-* **Text with English Prompt**: The front has the EN1,
+* **Card Type 1 (Text with English Prompt)**: The front has the EN1,
 PART_OF_SPEECH, DE_TARGET_NUMBER, DE1_HINT, and DE3_PROMPT fields.
 The back of the cards can repeat the front fields and add DE1_AT1_SD1_COLOR,
 DE2, and DE3_COLOR. The back can then conclude with the fields
 DE_PRONUN to DE_NO_AUDIO listed in the first bullet.
 
-Similarly, a **Text with German Prompt** card can be made if desired.
+Similarly, a **Card Type 2 (Text with German Prompt)** card can be made if desired.
 
 Detailed instructions for creating Anki decks as described in the first
 and third bullet are located at
