@@ -609,62 +609,58 @@ the words appear in.
 
 # Example 1 Additional Input File Structure
 
-## ID
+* **ID**:
 A unique number or string for each input row.
 
-## DE1
-This is analagous to DE1 on the main file, except this should be a
+* **DE1**:
+This is analagous to DE1 on the primary input file, except this should be a
 single word or phrase and not a token-delimited list
 
-## DE_XREF 
-
+* **DE_XREF**:
 If populated, will generate the headword for merging to
 the flagged records in the primary input file.
-Otherwise, DE1 will be used. The purpose of merging is that flagged
-records in the primary input file will not have a **Card Type 3** created
-when the headword exists in this additional input file.
+Otherwise, DE1 will be used. The purpose of the merge
+is described (below)[#example-1-output-file-structure-for-card-types-3a-and-3b].
 
-## DE2
+* **DE2**:
 This has a similar meaning as DE2 on the primary input file.
 
-## DE_ANSWER
+* **DE_ANSWER**: 
 The meaning of DE1 in German (optional). This
 can be a semi colon delimited list. The number of items in
 the list is only relevant when creating the prompt, so the
 user knows how many meanings they are expected to produce.
 
-## EN_ANSWER
+* **EN_ANSWER**:
 The meaning(s) of DE1 in English (optional). At least one of
 DE_ANSWER or EN_ANSWER should be populated.
 
-## NOTES
+* **NOTES**:
 This has the same purpose as DE_NOTES in the primary input
 file, except unlike the primary input file, this field will
 never be parsed for synonyms.
 
-## PRONUN
+* **PRONUN**:
 This has the same meaning as DE_PRONUN in the primary input file.
 
-## DE1_HINT
+* **DE1_HINT**: 
 This has the same meaning as in the primary input file.
 
-## PART_OF_SPEECH
+* **PART_OF_SPEECH**:
 This has the same meaning as in the primary input file.
 
-## CHAPLIST
-This has the same meaning as in the main file.
+* **CHAPLIST**:
+This has the same meaning as in the primary input file.
 
-## DE3P_[N], DE3D_[N], and DE3E_[N] (or DE3 and DE3_PROMPTS)
-
+* **DE3P_[N]**, **DE3D_[N]**, and **DE3E_[N]** (or **DE3** and **DE3_PROMPTS**):
 These are fields used to generate additional rows of prompts and answers in
 the table on the front and back of the card. DE3 and DE3_PROMPTS can be
 provided with the same meaning as in the primary input file.
-
 However, we recommend users provide the each token for DE3 and DE3_PROMPT
 in a a separate field as follows:
-- DE3P_[N] : The Nth token for DE3_PROMPTS
-- DE3D_[N] : The Nth token for DE3 (in German)
-- DE3E_[N] : The Nth token for DE3 (in English)
+  - DE3P_[N] : The Nth token for DE3_PROMPTS
+  - DE3D_[N] : The Nth token for DE3 (in German)
+  - DE3E_[N] : The Nth token for DE3 (in English)
 
 The example code provided shows how to create DE3 and DE3_PROMPT internally.
 It combines DE3D_[N] and DE3_E[N] when making DE3 and adds a hint to the
@@ -714,6 +710,12 @@ can be DE_REV_TABLE, followed by DE3_COLOR and DE3_PROMPT (again,
 only if DE3_REV_OMITTED is populated). The back can then conclude with the fields
 DE_PRONUN to DE_NO_AUDIO listed in the previous bullet.
 
+* **Card Type 3**: For the front, if NO_TABLE is populated (Card Type 3a) 
+then DE1 and DEF_TYPE are displayed, and if HAS_TABLE is populated (Card Type 3b)
+then DE_TABLE_PROMPT is displayed. For the back, if NO_TABLE is populated, then
+DE1_COLOR, DEF_TYPE, DE2, PART_OF_SPEECH, EN1, and DE_NOTES are displayed, and if
+HAS_TABLE is populated, then DE_TABLE_ANSWER, PRONUN, NOTES, and DE_AUDIO are displayed.
+
 Users that don't like the appearance of the HTML table can modify it or
 simply present the fields as text. For example, the text equivalent of the
 first bullet above would be:
@@ -725,7 +727,9 @@ DE2, and DE3_COLOR. The back can then conclude with the fields
 DE_PRONUN to DE_NO_AUDIO listed in the first bullet.
 
 Similarly, a **Card Type 2 (Text with German Prompt)** card can be made if desired.
+Note that Card Type 3a never presents data in a table format, and Card Type 3b
+only presents data in a table format.
 
-Detailed instructions for creating Anki decks as described in the first
-and third bullet are located at
+Detailed instructions for creating Anki decks as described for the first and
+fourth bullet are located at
 [Loading Example 1 Output into Anki](Loading-Example-1-Output-into-Anki).
