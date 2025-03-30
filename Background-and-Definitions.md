@@ -3,7 +3,7 @@
 ## Program creates cards / notes
 
 The purpose of the package is to provide tools for converting a
-language learning ‘database’ stored in a flat file (e.g., which
+language learning ‘database’ stored in one or two flat files (e.g., which
 might have been exported from a spreadsheet) into flashcards for
 studying. More precisely, to use the terminology of Anki software, this
 generates notes which can be used to generate one or more flashcard per
