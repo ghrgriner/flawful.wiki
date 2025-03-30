@@ -2,6 +2,11 @@ We have [elsewhere](Loading-Example-1-output-into-Anki) provided detailed instru
 in Anki. On this page, we provide the front and back templates and styling for Card Types 2 and 3.
 
 # Card Type 2
+This card type should be added to the same note type as Card Type 1.
+Select `Tools > Manage Note Types` and select the appropriate note type and
+click `Cards`. In the next window, select the `Options` menu on the line
+that has the drop-down for the card types, and select `Add Card Type`.
+
 ## Front Template
 ```
 {{de3_rev_table_prompt}}<br>
@@ -36,6 +41,10 @@ The new block should be:
 We recommend the same styling as for Card Type 1.
 
 # Card Type 3
+This card type requires its own note type. Add a note type as described 
+in steps (3) - (5) in the [instructions for creating Card Type 1](Loading-Example-1-output-into-Anki)
+and then add the templates and styling given below.
+
 ## Front Template
 ```
 {{#no_table}}
