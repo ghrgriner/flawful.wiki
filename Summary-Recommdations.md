@@ -8,7 +8,9 @@ is learning German.
 
 # Types of Cards Created
 
-We have a flat input file that maps English word(s) or phrase(s)
+## Cards From Primary Input File
+
+We have a flat primary input file that maps English word(s) or phrase(s)
 to German word(s) or phrase(s). We will only
 mention words in the remainder of this document, but these comments also apply
 to phrases. The file has other fields that are described [here](Example-1-(German-flashcards)).
@@ -68,9 +70,12 @@ definition field when we add or remove words from the primary answer, (2) giving
 providing a table of expressions in this format would be complicated and is therefore not
 supported.
 
-This brings us to the last card type. This card type is created from a second input file.
-The expectation is that a German word will be on the front, or perhaps a German cloze phrase.
-This input file has fields that support adding hints and a table of expressions.
+## Cards From Additional Input File
+
+To resolve the limitations of **Card Type 3**, we create an additional input file that
+will be used to generated a fourth card type. The expectation is that a German word will
+be on the front, or perhaps a German cloze phrase. This input file has fields that support
+adding hints and a table of expressions.
 
 * **Card Type 4**:  one note for every row in this additional input file.
 
@@ -81,8 +86,8 @@ type is used for Card Types 1 and 2, and the second is used for Card Types 3 and
 
 # Order Words are Studied and Integration with Textbooks or Other Study Plans
 
-Retention of words will be higher if the user does drills that requires them to
-produce the words. Furthermore, language is more than just vocabulary. We therefore
+Retention of words will be higher if the user does drills that requires production
+of the words being studied. Furthermore, language is more than just vocabulary. We therefore
 strongly suggest users follow a textbook or some other organized study plan. Ideally,
 this study plan would have a vocabulary list already made that can then be fed into
 the provided program. The chapters from the study plan can be used to define the order
