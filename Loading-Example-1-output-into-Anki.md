@@ -1,6 +1,8 @@
-The process below describes how to create in Anki the card types
+This page describes how to create in Anki the card types
 for the **Card Type 1 (Table with English Prompt)**
 cards that we described [here](Example-1-(German-flashcards)#Flashcards).
+Instructions for Card Type 2 and Card Type 3 are provided
+[elsewhere](Creating-Card-Types-2-and-3-in-Anki).
 
 In the examples below, we use the Anki syntax
 
