@@ -673,8 +673,17 @@ an answer in German or English is expected. Tokens are only added to
 DE3 and DE3_PROMPT if DE3P_[N] is populated. In such a case, at least one
 of DE3D_[N] or DE3E_[N] should be populated.
 
-# Example 1 Output File Structure For Card Types 3 and 4
-To be completed ...
+# Example 1 Output File Structure For Card Types 3a and 3b
+
+For Card Type 3a, the following output fields are used (although they
+might be blank): NOTE_ID, EN1, PART_OF_SPEECH, DE_DEFS, DEF_TYPE,
+DE1, DE2, DE_PRONUN, DE_AUDIO, DE1_COLOR, CHAPTER, NO_TABLE, Tags.
+The NO_TABLE field is always 'Y' for this card type.
+
+For Card Type 3b, the following output files are used (again, they
+might be blank): DE_AUDIO, CHAPTER, DE_TABLE_ANSWER, DE_TABLE_PROMPT,
+HAS_TABLE, PRONUN, NOTES. The HAS_TABLE field is always 'has_table'
+for this card type.
 
 # Flashcards
 
