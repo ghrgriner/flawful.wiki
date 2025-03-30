@@ -6,11 +6,13 @@ For the sake of concreteness, and for consistency with the example provided
 in this package, we describe the situation where an English language speaker
 is learning German.
 
+# Types of Cards Created
+
 We have a flat input file that maps English word(s) or phrase(s)
 to German word(s) or phrase(s). For the same of simplicity, we will only
 mention words in the remainder of this document, but these comments also apply
-to phrases. The file has other fields that are described
-here (TBD: add link).  From this file, we first generate two types of cards:
+to phrases. The file has other fields that are described here (TBD: add link).
+From this file, we first generate two types of cards:
 
 * **Card Type 1**: Cards where the prompt is in English and the answer is in German, and
 
@@ -19,28 +21,38 @@ here (TBD: add link).  From this file, we first generate two types of cards:
 For both these previous card types, we also have prompts for related words,
 expressions using the word, perhaps compounds words that include the base word.
 We present these prompts and answers in a table, so we will refer to this as a
-'table of expressions'.
+'table of expressions'. This table of expressions is especially useful for the
+case where a given English word translates in different contexts to different
+German words, as then a prompt for each such context can be provided.
 
 For a given note (input row), we do not in general study both cards. Instead,
 we assign each note a chapter that represents the order we are studying the
-words. For the notes below some chapter cut-off that we define, we study the
-cards with English on front, and above the cut-off, we study the cards with
-German on front. We use a cut-off a little above the CEFR B1 level.
+words. For the notes below some chapter cut-off that we define or where we
+must produce multiple primary German answers, we study the cards with English
+on front, and above the cut-off, we study the cards with German on front. In
+the example code, we use Chapter 5 as a cut-off, but in practice, we use a
+cut-off a little above the CEFR B1 level.
+
+Learners should not feel pressure to be able to produce every word actively.
+For example, the instructions for the Goethe Institute DTZ test note that
+test-takers should have a good passive command of the vocabulary in the list
+they provide. They do not state what proportion of words a test-taker must
+actively know.
 
 If there was a one-to-one relationship between German and English word(s) and
-phrase(s), this file would be sufficient. However, there are sometimes cases
+phrase(s), these cards would be sufficient. However, there are sometimes cases
 where there are many German synonyms for the same English word. We want to be
 able to recognize these synonyms, but in many situations we do not care about
 being able to produce them all. Therefore, we mark these synonyms with a
 special character (e.g., '°' or '†'). The purpose for this is twofold. First,
-when we study the card, we do not require ourselves to  produce these words
+when we study the card, we know we are not required to produce these words
 for the answer. We might try to do so anyway, but if we fail, we don't count
-it wrong. Second, the example code will generate notes for a third type of
+the card wrong. Second, the example code will generate notes for a third type of
 flashcard for these flagged words.
 
 * **Card Type 3**: These cards have the German word on the front. The back
 will be a German or English word, and perhaps additional information. However,
-they will not have a table of expressions. 
+they will not have a hint or a table of expressions. 
 
 This third type is generated automatically. We have a field where the definitions
 of the German words can be stored, and we use shorthand, such as '4=2 (additional comment)'
@@ -60,3 +72,8 @@ The expectation is that a German word will be on the front, or perhaps a German 
 This input file has fields that support adding hints and a table of expressions.
 
 * **Card Type 4**:  one note for every row in this additional input file.
+
+# Note Types
+
+The four card types described above are implemented using two note types. The first note
+type is used for Card Types 1 and 2, and the second is used for Card Types 3 and 4.
