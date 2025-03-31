@@ -49,7 +49,7 @@ and then add the templates and styling given below.
 ```
 {{#no_table}}
 {{de1}}<br>
-{{def_type}}
+{{answer_lang}}
 {{/no_table}}
 
 {{#has_table}}
@@ -61,7 +61,7 @@ and then add the templates and styling given below.
 ```
 {{#no_table}}
 {{de1_color}}<br>
-{{def_type}}<br>
+{{answer_lang}}<br>
 {{de2}}
 <hr id=answer>
 {{part_of_speech}}<br>
