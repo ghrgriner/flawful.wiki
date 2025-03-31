@@ -669,6 +669,29 @@ an answer in German or English is expected. Tokens are only added to
 DE3 and DE3_PROMPT if DE3P_[N] is populated. In such a case, at least one
 of DE3D_[N] or DE3E_[N] should be populated.
 
+# Processing the Additional Input File
+The function `flawful.add.create_tl_additional_output` can be used to
+create the output dataset for Card Types 3a and 3b. There are two important
+points when calling this function:
+
+1. The function expects the input data frame(s) to use the names listed above,
+  except in variable names `de` is replaced with `tl` (meaning 'target language')
+  and `en` is replaced with `nl` (meaning 'native language').
+2. The function will not tokenize any fields. The convention is that a variable
+  name of `var_list` should be the tokenized version of `var`. This is to
+  make the function as flexible as possible. For a few fields, both the
+  untokenized and tokenized fields must be provided, which sacrifices a bit of
+  efficiency for flexibility. Tokens will have white-space stripped within the
+  function. In simple cases, tokenization can done as shown below, which splits
+  the strings in `var` using a ';' separator and puts the resulting list into
+  `var_list`:
+
+```
+df['var_list'] = df.var.map(lambda x: x.split(';'))
+```
+
+See the docstring for the function for the fields where list format is required.
+
 # Example 1 Output File Structure For Card Types 3a and 3b
 
 Records for Card Type 3a are generated if a token in DE1 in the input
