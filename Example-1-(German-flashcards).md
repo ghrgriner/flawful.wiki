@@ -676,7 +676,8 @@ points when calling this function:
 
 1. The function expects the input data frame(s) to use the names listed above,
   except in variable names `de` is replaced with `tl` (meaning 'target language')
-  and `en` is replaced with `nl` (meaning 'native language').
+  and `en` is replaced with `nl` (meaning 'native language'). (Similarly, the `de3d_`
+  prefix becomes `tl3t_` and the `de3e_` prefix becomes `tl3n_`.)
 2. The function will not tokenize any fields. The convention is that a variable
   name of `var_list` should be the tokenized version of `var`. This is to
   make the function as flexible as possible. For a few fields, both the
