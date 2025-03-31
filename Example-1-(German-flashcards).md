@@ -616,7 +616,7 @@ A unique number or string for each input row.
 This is analagous to DE1 on the primary input file, except this should be a
 single word or phrase and not a token-delimited list
 
-* **DE_XREF**:
+* **DE_HEADWORD**:
 If populated, will generate the headword for merging to
 the flagged records in the primary input file.
 Otherwise, DE1 will be used. The purpose of the merge
@@ -680,7 +680,7 @@ presented in Anki. However, the Type 3a information is also exported on
 the note for reference.
 
 For Card Type 3a, the following output fields are used (although they
-might be blank): NOTE_ID, EN1, PART_OF_SPEECH, DE_DEFS, DEF_TYPE,
+might be blank): NOTE_ID, EN1, PART_OF_SPEECH, DE_DEFS, ANSWER_LANG,
 DE1, DE2, DE_PRONUN, DE_AUDIO, DE1_COLOR, CHAPTER, NO_TABLE, Tags.
 The NO_TABLE field is always 'Y' for this card type. The NOTE_ID is 'HW_'
 added to the front of the extracted headword.
@@ -711,9 +711,9 @@ only if DE3_REV_OMITTED is populated). The back can then conclude with the field
 DE_PRONUN to DE_NO_AUDIO listed in the previous bullet.
 
 * **Card Type 3**: For the front, if NO_TABLE is populated (Card Type 3a) 
-then DE1 and DEF_TYPE are displayed, and if HAS_TABLE is populated (Card Type 3b)
+then DE1 and ANSWER_LANG are displayed, and if HAS_TABLE is populated (Card Type 3b)
 then DE_TABLE_PROMPT is displayed. For the back, if NO_TABLE is populated, then
-DE1_COLOR, DEF_TYPE, DE2, PART_OF_SPEECH, EN1, and DE_NOTES are displayed, and if
+DE1_COLOR, ANSWER_LANG, DE2, PART_OF_SPEECH, EN1, and DE_NOTES are displayed, and if
 HAS_TABLE is populated, then DE_TABLE_ANSWER, PRONUN, NOTES, and DE_AUDIO are displayed.
 
 Users that don't like the appearance of the HTML table can modify it or
